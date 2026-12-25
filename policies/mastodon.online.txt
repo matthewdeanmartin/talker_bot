@@ -1,0 +1,102 @@
+=== POLICY REPORT: Mastodon.online (mastodon.online) ===
+
+## SERVER RULES
+- No racism, sexism, homophobia, transphobia, ableism, xenophobia, or casteism.
+  Details: Transphobic behavior such as intentional misgendering and deadnaming is strictly prohibited. Promotion of "conversion therapy" is strictly prohibited. Criticism of governments and religions is permissible unless being used as a proxy for discrimination.
+- Sexually explicit or violent media must be marked as sensitive or with a content warning
+  Details: This includes content that is particularly provocative even if it may not show specific body parts, as well as dead bodies, bloody injuries, and other gore. Particularly obscene content may be prohibited entirely. Profile pictures and header images may not contain sexually explicit or violent media.
+- No incitement of violence or promotion of violent ideologies
+  Details: Calling for people or groups to be assassinated, murdered, or attacked physically is strictly prohibited. Support for violent groups or events is prohibited.
+- No harassment, block evasion, dogpiling, or doxxing of others
+  Details: Repeat attempts to communicate with users who have blocked you or creation of accounts solely to harass or insult individuals is strictly prohibited. Coordinated activity to attack other users is prohibited. Posting of private personal information about others is prohibited.
+- Do not share information widely-known to be false and misleading
+  Details: False and misleading information and links from low-quality sources may not be posted, especially if they are likely to mislead or confuse others or endanger their safety.
+- Content created by others must be attributed, and use of generative AI must be disclosed
+  Details: Content created by others must clearly provide a reference to the author, creator, or source. For adult content, this should include performers. Accounts may not solely post AI-generated content.
+
+## ABOUT / DESCRIPTION
+Die deutsche Version dieses Textes findest du
+hier
+.
+The mastodon.online server is an instance of the Mastodon open source software (OSS), created and maintained by Mastodon GmbH. Our team runs this server to provide a safe social home for anyone, especially for newcomers to the social web, and as a reference implementation of the Mastodon software. For these reasons, we take a strong stance against content and speech that does harm.
+If this doesn’t sound like the right place for you, we encourage you to explore other Mastodon servers by visiting our
+Server Directory
+. If you already created an account on mastodon.online and want to move to a different instance, you can learn how to do so
+here
+.
+Our community standards
+Signing up for an account on this server means you agree to follow the server rules below, and our extended community standards
+here
+. Our
+Help Centre
+has more information about
+using Mastodon
+and
+our community
+.
+When accounts or content on servers we moderate violates our server rules and standards our enforcement is proportional, context-aware, and designed to educate before punishing when possible. When accounts or content on servers we moderate violates the law, we act swiftly to minimise harm. You can learn more about how our moderation team makes decisions, as well as how to appeal our decisions, on our
+Help Centre
+.
+Contact us
+Contact for Users:
+To get in touch with the team that manages this server you can email us. Please mind that the
+staff@mastodon.online
+e-mail is for inquiries related to the operation of the mastodon.online server specifically. Find more information here in
+English
+and
+German
+. This is the single point of contact for recipients of the service pursuant to Article 12 of the Digital Services Act (DSA). You can contact us in English or German.
+Additional contact points:
+For GDPR or DMCA inquiries, please contact
+legal@mastodon.online
+For moderation appeals, please contact
+moderation@mastodon.online
+Contact for Authorities:
+If you are an EU Member State authority, the EU Commission or the European Board for Digital Services, you may submit an order or communicate with us in relation to the DSA via
+authorities@joinmastodon.org
+. Find more information here in
+English
+and
+German
+. This is the single point of contact for authorities pursuant to Article 11 of the DSA. You can contact us in English or German.
+Additional contact points:
+For data or takedown requests by Law Enforcement, please review our
+Privacy Policy
+and contact
+legal@mastodon.online
+If your account is not hosted by mastodon.online, there are certain help requests and appeals we won’t be able to assist with. If you aren’t sure, please get in touch at
+hello@joinmastodon.org
+and we’ll help how we can.
+If you’d like to speak with someone at Mastodon for any reason not related to the operation of the server,
+visit our website
+to find the
+right contact
+.
+Funding
+This server is funded by our generous donors. Beyond the operation of this server, donations directly support the ongoing development of the platform and ensures that Mastodon remains an independent, community-driven alternative to corporate social media. By contributing, you're not just supporting a technology project, but investing in a vision of the internet where users have more control, privacy, and meaningful connections.
+Visit our website to see a list of our
+sponsors
+and to
+donate
+.
+Legal notice
+Company Name
+: Mastodon GmbH
+Address
+:
+c/o Blitzstart Services GmbH
+Neue Mainzer Straße 20
+60311 Frankfurt am Main
+Germany
+Contact
+: hello@joinmastodon.org
+Commercial Register
+: HRB 230086 B (Charlottenburg Local Court)
+VAT ID
+: DE344258260
+Authorized Representatives
+:
+Felix Hlatky (Managing Director)
+Dr. Marius Rothermund (Managing Director)
+
+## CONTACT: staff@mastodon.online

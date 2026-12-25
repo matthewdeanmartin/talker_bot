@@ -1,0 +1,31 @@
+=== POLICY REPORT: Gamedev Mastodon (mastodon.gamedev.place) ===
+
+## SERVER RULES
+- No pure marketing / self promotion
+  Details: Tasteful self promotion is fine, but accounts that only push games/storefronts/assets/crowdfunding/newsletters without genuine human engagement may be removed
+- Sexually explicit or violent media must be marked as sensitive when posting
+- No racism, sexism, homophobia, transphobia, xenophobia, or casteism
+- No incitement of violence or promotion of violent ideologies
+- No harassment, dogpiling or doxxing of other users
+- No content illegal in EU
+- Do not share intentionally false or misleading information
+
+## ABOUT / DESCRIPTION
+Topics
+: game development and many related fields. We do all we can to make everyone interested in game development feel at home on this instance.
+Code of conduct
+:
+gamedev.place/mastodon-coc.html
+. TLDR: be a sensible, nice human being. Harassment, insults, bigotry etc won't be tolerated. Pure marketing, spam or slop-only accounts also will be removed.
+Usage guidelines
+:
+gamedev.place/mastodon-guidelines.html
+. TLDR: it's mostly about game development. Preferred language is English.
+This instance is ran by
+@aras
+; let me know if you have any issues or suggestions, or see inappropriate activity. Server costs are
+on me, and I'm
+not
+looking for help there right now.
+
+## CONTACT: aras@nesnausk.org

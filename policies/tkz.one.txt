@@ -1,0 +1,75 @@
+=== POLICY REPORT: TKZ.One (tkz.one) ===
+
+## SERVER RULES
+- Intenta mantener tu perfil y publicaciones mayormente en sintonía con la temática de la instancia: videojuegos, anime, manga, comics, series, cine, gastronomía, literatura, viajes y demás hobbies y temas relacionados.
+- Sé amable y evita mal comportamiento, incluyendo racismo y discriminación de cualquier índole; las cuentas disruptivas podrían ser suspendidas. Trata a la gente como te gustaría que te tratasen. El acoso está totalmente prohibido en todas sus formas, incluido el "tortilla shaming."
+- Habla principalmente en español, con opción de otros idiomas del territorio español; usa lenguaje inclusivo si lo deseas.
+- No compartas pornografía infantil ni violencia; evita contenido ilegal bajo leyes españolas.
+- Eres responsable de tus comentarios y publicaciones.
+- Evita promover activismo, política institucional y proselitismo religioso. Se permiten temas políticos contextualizados y relacionados con la temática de la instancia. La promoción de nazismo, supremacía e ideologías ultra, religión o magufadas están estrictamente prohibidas.
+- No compartas información falsa intencionalmente. En caso de hacerlo, retira cualquier bulo compartido si se verifica como tal.
+- El contenido de adultos salvo la pornografía explícita, está permitido solo como forma de arte con la etiqueta CW, si es de tu autoría y se relaciona con la temática.
+- Prohibido las cuentas centradas en el crossposting. Las cuentas que abusen de esta práctica pueden ser suspendidas.
+- Las cuentas que promocionen SPAM, phishing o criptoactivos están prohibidas. 
+- No permitimos cuentas automatizadas que solo repliquen contenido externo usando herramientas de autopublicación.
+  Details: En TKZ apostamos por una comunidad basada en interacciones humanas, con una línea de tiempo limpia y enfocada en compartir nuestras aficiones y nuestro día a día. Por ello, no permitimos el uso de herramientas de autopublicación de contenidos externos ni el flood de publicaciones. Los bots comunitarios autorizados deben estar identificados correctamente como tal en el perfil.
+- El uso de IA generativa está permitido. Las cuentas dedicadas a promover contenido generado por IA, tanto en el servidor como en sitios externos, serán prohibidas y pueden ser advertidas o canceladas por el equipo de moderación. El contenido generado por IA debe ir claramente identificado.
+- El equipo de moderación se reserva el derecho de actuar como crea conveniente según las circunstancias y siempre velando por el buen funcionamiento para mantener la concordia en la instancia por algún motivo que no se cite expresamente en las normas anteriores.
+
+## ABOUT / DESCRIPTION
+Normas de TKZ.One
+¡Bienvenido(a) a TKZ.One! Somos un servidor de Mastodon en Español enfocado en el mundo Gaming, Geek y de hobbies, incluyendo, pero no limitados al anime, manga, videojuegos, cómics, tecnología, cine y series, literatura, viajes, gastronomía... 
+Valoramos la diversidad de contenido y la de los usuarios, creando así un espacio seguro para cualquier colectivo donde poder compartir estos temas sea cual sea tu identidad de genero, sexo, etnia, orientación sexual.
+Descubre más sobre TKZ en
+https://web.tkz.es
+Nuestra prioridad es centrarnos en mantener una comunidad unida y con buen rollo donde compartir estos temas desde el respeto y manteniendo un tono político bajo o nulo en medida de lo posible.
+A continuación, te presentamos nuestras normas en detalle para garantizar un ambiente positivo, agradable e inclusivo para todos los usuarios:
+Contenido Temático
+La mayoría del contenido en tu perfil debe estar relacionado con la temática de la instancia (anime, manga, gaming, tecnología, cine, series, etc.).
+Si bien no censuramos otros tipos de contenidos, es importante que la esencia de tu perfil esté alineada con nuestros intereses principales.
+Convivencia y Respeto:
+Fomentamos un ambiente amable, cordial y de buen rollo entre todos los usuarios.
+No toleramos comportamientos que generen mal estar o rompan las normas básicas de convivencia.
+Cualquier cuenta que perturbe la armonía de la comunidad podría ser invitada a abandonar la instancia o ser suspendida.
+Esto incluye pero no se limita al racismo, sexismo, homofobia y transfobia.
+Idioma Oficial:
+El uso del español es obligatorio en esta instancia, incluyendo los demás idiomas usados en España como el catalán, valenciano, gallego, euskera, entre otros.
+Se puede escribir en otros idiomas pero la cuenta debe ir enfocada mayoritariamente a estos idiomas.
+Se permite el uso del lenguaje inclusivo a gusto de cada uno.
+Contenido Sensible:
+Está prohibida la publicación de pornografía infantil, lolicon, así como cualquier contenido que incite a la violencia o promueva ideologías violentas.
+No se permite contenido ilegal bajo las leyes españolas en nuestra instancia ni promover dicho contenido.
+Responsabilidad Personal:
+Cada usuario es responsable de sus comentarios y publicaciones. Este servidor de Mastodon no se hace responsable de las opiniones individuales de los usuarios.
+Ideologias y Activismo Político:
+No permitimos cuentas centradas en el activismo reivindicativo ni en la política institucional.
+Aunque está permitido abordar temas políticos, sociales y económicos, es importante que la cuenta no tenga una finalidad propagandística ni haya sido creada con fines de activismo reivindicativo, social o político. Además, los temas tratados deben relacionarse con la temática principal de la instancia y ser abordados dentro del contexto apropiado.
+Las cuentas que promuevan el nazismo, intolerancia racial, antisemitismo, racismo o supremacia están estrictamente prohibidas.
+Respeto a la Dignidad:
+Queda terminantemente prohibido cualquier comportamiento que atente contra la dignidad de las personas debido a su raza, sexo, orientación sexual, identidad de género, situación personal o riesgo de exclusión social.
+Las faltas de respetos, insultos reiterados, o cualquier otro comportamiento que atente contra el bienestar de la comunidad está prohibido y es amonestable. En caso de reiteración se puede suspender al usuario.
+Veracidad Informativa:
+Evita compartir información falsa de manera intencionada. No contribuyas a la difusión de bulos.
+Si has compartido algo y se ha verificado ser un bulo, por favor, retíralo lo antes posible.
+Contenido generado por IA:
+El uso de IA para generar contenido está permitido dentro un contexto y uso razonable siempre y cuando la cuenta no se dedique a promocionar su contenido y este vaya en medida de lo posible, identificado como tal.
+Las cuentas centradas en promover contenido generado por IA, tanto en el servidor como fuera de él mediante sitios de terceros, están prohibidas.
+Bajo el criterio del equipo de moderación se podrá advertir o cancelar cuentas que incumplan esta norma o abusen del contenido de IA generativa.
+Contenido para Adultos:
+El contenido para adultos, como desnudos exceptuando pornografía explícita, violencia y gore, solo se permite en forma de creaciones artísticas de autoría propia (FanArts, ilustraciones, dibujos, etc.), siempre que se relacionen con nuestra temática y se utilice la etiqueta CW.
+El equipo de moderación tendrá siempre la última palabra para valorar este contenido.
+Cuentas Fantasma y Comportamiento Abusivo:
+No permitimos cuentas que solo utilicen el crossposting entre redes sociales sin interactuar con la comunidad.
+Nos reservamos el derecho de suspender cuentas que consideremos que abusan de esta práctica.
+En TKZ apostamos por una comunidad basada en interacciones humanas, con una línea de tiempo limpia y enfocada en compartir nuestras aficiones y nuestro día a día. Por ello, no permitimos el uso de herramientas de autopublicación de contenidos externos ni el flood de publicaciones. Los bots comunitarios autorizados deben estar identificados correctamente como tal en el perfil.
+Prohibición de Spam y Actividades Dañinas:
+Las cuentas de SPAM, phishing y las centradas en la promoción de criptoactivos de dudoso origen o actividades económicas que puedan ser perjudiciales para los miembros de la comunidad están estrictamente prohibidas.
+¿Tu cuenta podría incumplir alguna norma pero quieres unirte a TKZ.One? Contacta con el equipo de moderación inmediatamente después de registrarte y cuéntanos tu situación para estudiar si podemos hacer una excepción.
+Es obligatorio leer y aceptar estas normas al registrarte en nuestra instancia.
+Recuerda que si tienes alguna duda o piensas que hay algo incorrecto o que pueda llevar a errores, puedes contactar directamente con nosotros.
+La comunidad la hacemos entre todos.
+¡Esperamos que disfrutes de tu estancia en TKZ.One y contribuyas a crear un espacio seguro para todos los frikis donde compartir nuestros temas favoritos!
+If you're not spanish and you can't understand the rules that doesn't mean you don't have to respect and accomplish them.
+TKZ opera 100% con donativos de sus usuarios. ¿Quieres ayudarnos? ¡Entra aquí!
+
+## CONTACT: tkz@tkz.one

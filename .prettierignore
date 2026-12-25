@@ -1,0 +1,18 @@
+# Only the talker_bot packages are formatted with prettier.
+/*
+!/worker
+!/owner-ui
+!/scripts
+!/web
+!/package.json
+scripts/*.py
+**/node_modules/
+**/package-lock.json
+**/dist/
+**/coverage/
+**/.wrangler/
+**/.angular/
+owner-ui/.generated/
+worker/worker-configuration.d.ts
+worker/src/policy/servers.json
+*.md

@@ -1,0 +1,87 @@
+=== POLICY REPORT: NRW.social (nrw.social) ===
+
+## ABOUT / DESCRIPTION
+NRW.social
+Über Uns
+Wir sind eine freundliche Mastodon Instanz aus Nordrhein-Westfalen. Ob NRW'ler oder NRW-Sympathifanten, jeder ist hier willkommen.
+Verhaltensregeln
+Auf nrw.social ist unsere Hauptrichtlinie:
+→ "Seid nett zueinander!"
+Leider ist das nicht immer so einfach wie es klingt, daher haben wir hier ein paar Punkte zusammengefasst, um dir
+    einen Einblick in unsere Moderationsrichtlinien zu geben. Die endgültige Auslegung obliegt dem Team von
+    NRW.social. Wir behalten uns das Recht vor, Toots zu löschen oder einen Account zu blockieren,
+    wenn Probleme bestehen.
+Respektiere, dass andere Menschen auch andere Gefühle, Meinungen und Erfahrungen haben als du.
+Wir tolerieren insbesondere nicht:
+Belästigungen, Stalking, Doxing oder Dogpiling
+Hassrede, Rassismus, Sexismus, Beschimpfungen oder deren Befürwortung
+Diskriminierung von Geschlechtern und sexuellen Minderheiten
+Gewalttätige nationalistische Propaganda, Nazi-Symbolismus oder Förderung der Ideologie des Nationalsozialismus
+Verbreiten von Falschinformationen
+Aufrufe zu Gewalttaten
+In Deutschland illegale Inhalte
+Sexueller Inhalt oder Gewaltdarstellungen
+Nicht markierter Sexueller Inhalt von fremden Instanzen
+Nicht markierte, automatisierte oder übermäßige Werbung und reine Werbe-Accounts
+Bots, die ohne ihre expliziten Anfragen mit Nutzern interagieren
+Wenn du nicht mit jemandem interagieren möchtest oder einen seiner Beiträge nicht sehen möchtest, stehen dir Tools
+    wie die Mute- und Blockfunktionen zur Verfügung. Bitte melde Verhalten, von dem du glaubst, dass es die Regeln verletzt. Das schließt Verhalten von anderen Instanzen mit ein.
+Achte auch darauf was du postest. Toots auf Mastodon sind erst einmal öffentlich und das Internet vergisst nie! Wenn du nicht möchtest, dass jeder deine Beiträge lesen kann, verwende die Privatsphäre-Einstellungen.
+Föderation
+NRW.social
+glaubt nicht an Zensur. Fediverse ist ein Netzwerkdienst
+    und die Aussetzung der Fediverse mit einem anderen Server wird nur als letztes Mittel durchgeführt.
+    Sollten aber einzelne Instanzen dauerhaft entgegen unserer Regeln handeln, können diese durch uns stummgeschaltet oder gesperrt werden.
+    Haben wir deiner Meinung nach eine falsche Entscheidung getroffen? Dann kontaktiere uns!
+E-Mail-Anbieter
+Eigentlich möchten wir euch bei der Wahl eures Mail-Anbieters nicht einschränken. Leider kommt es bei folgenden Mail-Anbietern zu Problemen, weshalb eine Registrierung eventuell nicht möglich ist:
+gmail.com
+und
+yahoo.com
+Da sich ein Großteil der Spam-Accounts mit gmail.com oder yahoo.com registriert, haben wir die Registrierung über diese Anbieter eingeschränkt. Eine Registrierung mit gmail.com oder yahoo.com muss von uns händisch zugelassen werden.
+outlook, live, hotmail
+Leider sperrt Microsoft gerne kleinere Mail-Server wie unseren. Die Registrierungsmails können dann nicht zugestellt werden. Wir haben Maßnahmen getroffen, die eine Zustellung in der Regel ermöglichen. Trotzdem empfehlen wir euch generell einen anderen Mail-Anbieter zu verwenden, da nie garantiert werden kann, dass Mails die euch erreichen sollen, auch ankommen.
+Backups und Verfügbarkeit
+Es werden tägliche Backups der Instanz angelegt.
+NRW.social wird privat in unserer Freizeit betrieben.
+Wir behalten uns vor, den Dienst jederzeit aus rechtlichen, technischen oder finanziellen Gründen einzuschränken oder zu beenden.
+Sollte dies der Fall sein, geben wir uns Mühe, dies mindestens 3 Monate im Voraus bekannt zu geben.
+Serverstatus
+Unter
+https://status.nrw.social
+befindet sich ein Status Monitoring für die Dienste von NRW.social. Ausfälle und Wartungsarbeiten werden hierüber kommuniziert.
+Spenden
+Wir stellen nrw.social werbe- und trackerfrei in unserer Freizeit zur Verfügung.
+Dafür fallen im Moment folgende Kosten an:
+ein Root-Server für 129,47€ monatlich
+die nrw.social Domain für 45,37 € jährlich
+Wir machen das gerne und erwarten auch nichts als Gegenleistung von dir. Wenn du uns dafür trotzdem etwas zurückgeben möchtest, kannst du das auf verschiedenen Wegen tun:
+liberapay
+via PayPal oder Stripe
+ko-fi
+via PayPal oder Stripe
+direkt per
+PayPal
+Basierend auf
+dem "About" von
+chaos.social
+verfügbar in deren
+Github-Repository
+dem "About" von
+rollenspiel.social
+Team
+@dbeaver
+(Betreiber)
+@natalina
+(Administrator)
+@andreS
+(Administrator)
+@Bilchi
+(Moderatorin)
+@unnon89
+(Moderator)
+>
+Impressum/Datenschutzerklärung
+Letztes Update: 06.09.2026
+
+## CONTACT: info@nrw.social

@@ -1,0 +1,49 @@
+=== POLICY REPORT: sueden.social (sueden.social) ===
+
+## SERVER RULES
+- Sei kein Arschloch. Du hast eine Meinung? Das ist gut aber bitte beleidige niemanden bei deinen Äußerungen.
+- Diskriminiere niemanden. Rassistische, sexistische, frauenfeindliche, homophobe, antisemitische und andere menschenfeindliche Beiträge sind bei uns verboten!
+- Halte dich an Gesetze. Ganz einfach. Auch im Internet kann man angezeigt werden.
+- Du bist für deine Privatsphäre verantwortlich. Wenn du nicht willst, dass etwas im Internet über dich steht, veröffentliche es nicht.
+- Wir legen Wert auf eine gesunde Kommunikation untereinander. Falls du deinen Account nur benutzt um Links zu teilen und ohne Rücksicht Crossposter verwendest, oder für Referral-Link nutzt, werden wir Admins uns bei dir melden.
+- Falls du einen NSFW-Only Account erstellen möchtest, ziehe eventuell eine andere Instanz in Betracht. Wahrscheinlich sind wir leider nicht geeignet für dich.
+- Wir dulden keine Belästigung, einschließlich Brigading, Dogpiling oder jede andere Form der Kontaktaufnahme mit einem Nutzer, der angegeben hat, dass er nicht kontaktiert werden möchte.
+- 
+Wir dulden keine gewalttätige nationalistische Propaganda, keine Nazi-Symbolik und keine Förderung der Ideologie des Nationalsozialismus.
+
+- Inhalte, die in Deutschland illegal sind, werden gelöscht und können zur sofortigen Sperrung des Kontos führen.
+- Mach dich nicht lustig über andere und sei nicht herablassend. Du möchtest auch mit Respekt behandelt werden. Beachte, dass sich Ironie, Sarkasmus oder ähnliche Ausdrucksformen nicht gut in die Schriftsprache übertragen lassen und dazu neigen, Diskussionen oder Missverständnisse zu eskalieren.
+- Automatisierte Beiträge sollten als "Nicht gelistet" gepostet werden (d. h. sie sind sichtbar, aber nicht in der lokalen Zeitleiste). Dies gilt auch für Bots, Feed-Poster, Twitter-"Retweets" und Twitter-Crossposts. Crossposter-Konten, die sich nicht aktiv beteiligen, können von uns entfernt werden.
+- Wir dulden keine Verschwörungstheorien, die das oben genannte (und/oder ähnliche) Verhalten unterstützen oder dazu führen.
+
+## ABOUT / DESCRIPTION
+Statusseite
+Auf unserer
+Statusseite
+könnt ihr immer überprüfen, ob süden.social gerade erreichbar und verfügbar ist oder nicht.
+Impressum
+Daniel Nägele
+Klosterweg 28
+76131 Karlsruhe
+Deutschland
+info[at]sueden.social
+Spenden
+Wir stellen sueden.social werbe- und trackerfrei in unserer Freizeit zur Verfügung. Dafür fallen im Moment folgende Kosten an:
+ein Server für 38,90€ monatlich
+die sueden.social Domain für €28,44 € jährlich (2,37 € im Monat)
+die süden.social Domain für €28,44 € jährlich (2,37 € im Monat)
+eine Storage Box für Offsite-Backups für 3,81 € monatlich
+Damit kommen wir insgesamt auf 47,45 € monatlich.
+Wir machen das gerne und erwarten auch nichts als Gegenleistung von dir. Wenn du uns dafür trotzdem etwas zurückgeben möchtest, kannst du das auf verschiedenen Wegen tun:
+liberapay
+via PayPal oder Stripe
+ko-fi
+via PayPal oder Stripe
+direkt per
+PayPal
+oder per Banküberweisung:
+Daniel Nägele
+DE47 1001 1001 2723 9648 02
+NTSBDEB1XXX
+
+## CONTACT: info@sueden.social

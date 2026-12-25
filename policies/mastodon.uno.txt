@@ -1,0 +1,258 @@
+=== POLICY REPORT: Mastodon Uno Social - Italia (mastodon.uno) ===
+
+## SERVER RULES
+- No a trolling, shitposting, body shaming, abilismo e bullismo
+
+  Details: Non sono tollerati comportamenti provocatori, contenuti deliberatamente offensivi o denigratori e qualsiasi forma di molestia online. Non sono ammesse condotte volte a umiliare, intimidire, provocare o prendere di mira altre persone, né comportamenti persecutori o intimidatori, individuali o collettivi.
+- No alla diffusione di notizie false, fuorvianti o manipolate
+  Details: Non è consentito pubblicare informazioni false o fuorvianti, né link a fonti di scarsa affidabilità, soprattutto quando possono indurre altre persone in errore, generare confusione o mettere a rischio la loro sicurezza.
+- No a molestie, elusione dei blocchi, attacchi coordinati o divulgazione di dati personali
+  Details: È severamente vietato tentare ripetutamente di contattare o attaccare utenti che ti hanno bloccato, oppure creare account con il solo scopo di molestare o insultare altre persone o altre istanze. Sono vietate le azioni coordinate per attaccare altri utenti o altre istanze. È vietata la pubblicazione di informazioni personali riservate altrui.
+- Nessuna forma di razzismo, sessismo, omofobia, misoginia, transfobia, abilismo, xenofobia
+  Details: Sono severamente vietati tutti i comportamenti discriminatori, offensivi o denigratori basati su caratteristiche personali o identitarie, nonché qualsiasi forma di odio, intolleranza, molestia o incitamento alla discriminazione e alla violenza nei confronti di individui o gruppi di persone.
+- I contenuti con nudità o violenti devono essere oscurati contrassegnandoli come sensibili
+  Details: È obbligatorio contrassegnare come sensibili tutti i contenuti con nudità o violenti, comprese le immagini particolarmente provocatorie, anche quando non mostrano esplicitamente parti intime, nonché fotografie di corpi senza vita, ferite sanguinanti e altre immagini cruente.
+È vietata la pubblicazione di contenuti sessualmente espliciti VM18, così come di materiale particolarmente osceno o esplicito.
+Le immagini del profilo non possono in alcun caso contenere materiale sessualmente esplicito, provocatorio o violento.
+- No al proselitismo e all'intolleranza religiosa
+  Details: Non sono ammessi la propaganda religiosa né comportamenti intolleranti o discriminatori basati su convinzioni religiose o sull'assenza di fede.
+- No all'apologia del fascismo, del nazismo e delle ideologie totalitarie e violente
+  Details: Sono vietati la propaganda, l'esaltazione e la giustificazione del fascismo, del nazismo e di qualsiasi ideologia fondata sulla violenza, sull'odio, sulla sopraffazione o sulla discriminazione. Non sono ammessi contenuti che promuovano o giustifichino dittature, regimi totalitari, persecuzioni, genocidi, violenze politiche o organizzazioni responsabili di tali atrocità, né l'incitamento alla violenza contro individui o gruppi di persone.
+- No a spam, flood e utilizzo improprio di bot
+  Details: Non è consentito pubblicare messaggi ripetitivi, indesiderati o fuori contesto, inviare contenuti in modo massivo o inondare le conversazioni con un numero eccessivo di post e interazioni. È inoltre vietato utilizzare bot, script o strumenti automatizzati per manipolare le interazioni o disturbare il normale funzionamento della comunità. L'automazione è ammessa solo quando utilizzata in modo responsabile e limitato agli aggiornamenti dal proprio sito o attività.
+- No alle attività massive automatizzate e account gestiti da IA
+  Details: È vietato utilizzare bot o script per seguire account, pubblicare commenti o interagire in modo massivo e automatizzato. Non sono ammessi account gestiti autonomamente da sistemi di intelligenza artificiale né account che pubblicano contenuti generati prevalentemente da modelli linguistici (LLM), senza un significativo intervento umano.
+
+## ABOUT / DESCRIPTION
+Mastodon.uno: un altro modo di vivere i social.
+I social possono essere ancora un luogo libero. Un luogo dove le persone contano più dei profitti, le comunità più degli algoritmi e i diritti digitali più degli interessi delle piattaforme.
+Mastodon.uno nasce da questa convinzione e dalla volontà concreta di dimostrare che un'alternativa è possibile. Crediamo che i social network debbano appartenere alle comunità che li vivono, che la tecnologia debba essere uno strumento di emancipazione e non di dipendenza, che la privacy non sia un privilegio ma un diritto. E crediamo che un Internet diverso non si costruisca soltanto criticando i grandi monopoli tecnologici, ma realizzando ogni giorno servizi concreti, indipendenti e sostenibili.
+Mastodon.uno è un progetto italiano, indipendente e senza scopo di lucro
+, parte di
+Fedimedia Italia APS
+, associazione impegnata nella promozione del software libero, del Fediverso e della sovranità digitale.
+L'infrastruttura e i server sono gestiti e mantenuti da professionisti su
+masto.host
+, realtà indipendente attiva dal 2018 nella gestione di importanti nodi del Fediverso italiano e di numerosi server Mastodon internazionali.
+Non siamo qui per costruire l'ennesimo giardino recintato. Mastodon.uno è parte di tutto il Fediverso, una rete decentralizzata di comunità indipendenti che possono comunicare tra loro senza dipendere da un unico proprietario. Puoi seguire persone, organizzazioni e progetti anche quando hanno scelto un altro server o un altro network come Bluesky, Threads, Nostr e Flipboard attraverso i servizi e i bridge di interoperabilità disponibili.
+Per noi l'indipendenza digitale europea significa anche fare scelte coerenti, ogni giorno: utilizziamo software libero, infrastrutture europee alimentate da energia rinnovabile e strumenti che rispettano la privacy. Anche il servizio di traduzione integrato utilizza
+LibreTranslate
+, una soluzione libera e open source, disponibile attraverso la nostra istanza
+OpenTranslate gestita da Devol
+, anziché affidarci a servizi proprietari come DeepL che usano le traduzioni per addestrare l'IA. Una scelta che riflette la nostra volontà di privilegiare strumenti aperti, trasparenti e rispettosi dell'indipendenza digitale.
+Mastodon.uno: la community italiana del Fediverso
+Mastodon.uno è la comunità Mastodon italiana più grande e attiva
+: conta circa 80.000 account e 5.000 persone attive mensilmente. È
+tra i primi tre server
+consigliati dal sito ufficiale Mastodon
+al mondo ed è l'unica istanza italiana autorizzata a utilizzare "mastodon" nel nome del dominio di secondo livello. Dal 2019 è un punto di riferimento per chi cerca una comunità italiana generalista viva con supporto in italiano e un progetto che gira solo su server green europei.
+Un progetto italiano, indipendente e no-profit
+Mastodon.uno fa parte di
+Fedimedia Italia APS
+, associazione italiana senza scopo di lucro impegnata nel software libero, nella decentralizzazione e nella sovranità digitale.
+Non è un servizio controllato da una società statunitense: non ospita pubblicità, non vende i dati delle persone. È indipendente e non è affiliato, controllato o sponsorizzato dalla società tedesca Mastodon GmbH.
+Perché scegliere Mastodon.uno
+Community italiana di riferimento:
+circa 80.000 account e oltre 5.000 utenti attivi nell'ultimo mese.
+Tra i primi tre server consigliati
+sul
+sito ufficiale Mastodon
+.
+Supporto in italiano
+da amministratori e volontari con anni di esperienza.
+Privacy:
+niente pubblicità, vendita dei dati o timeline progettate per trattenerti online.
+Infrastruttura europea:
+server fisici dedicati, gestione professionale, aggiornamenti tempestivi e uptime del 99,99%.
+Energia rinnovabile:
+certificata da The Green Web Foundation
+.
+Traduzioni con software libero:
+utilizziamo LibreTranslate tramite
+OpenTranslate
+, evitando di dipendere da servizi proprietari come DeepL.
+Fediverso aperto:
+puoi seguire persone e comunità su tutti i server. Non blocchiamo intere istanze italiane o straniere: crediamo in una rete aperta, decentralizzata e accessibile.
+Gruppi e Collection: entra subito nelle community
+Grazie all'integrazione con
+Diggita
+, puoi seguire gruppi tematici federati direttamente da Mastodon senza creare un secondo account. Le Collection sono raccolte curate di profili da seguire per argomento.
+Fediverso
+—
+Gruppo @fediverso@diggita.com
+·
+Collection: Fediverso e Social network
+Internet
+—
+Gruppo @internet@diggita.com
+·
+Collection: Internet
+Attualità
+—
+Gruppo @attualita@diggita.com
+·
+Collection: Panorami, cosa succede nel Mondo
+Roma
+—
+Gruppo @roma@diggita.com
+·
+Collection: Roma
+Milano
+—
+Gruppo @milano@diggita.com
+·
+Collection: Milano
+Economia
+—
+Gruppo @economia@diggita.com
+·
+Collection: Economia
+Tecnologia e IA
+—
+Gruppo @tecnologia@diggita.com
+·
+Collection: Tecnologia & AI
+Linux
+—
+Gruppo @linux@diggita.com
+·
+Collection: FediLUG
+Open Source
+—
+Gruppo @opensource@diggita.com
+·
+Collection: Open Source in Italia
+Computer e retrocomputing
+—
+Gruppo @computer@diggita.com
+·
+Collection: Computer, HW, SW e Retrocomp
+Sicurezza digitale
+—
+Gruppo @sicurezza@diggita.com
+·
+Collection: Sicurezza Digitale
+Società
+—
+Gruppo @societa@diggita.com
+·
+Collection: Societa, Viaggi e Ricette
+Spettacoli
+—
+Gruppo @spettacoli@diggita.com
+·
+Collection: Spettacoli
+Cultura
+—
+Gruppo @cultura@diggita.com
+·
+Collection: Cultura
+Salute
+—
+Gruppo @salute@diggita.com
+·
+Collection: Salute
+Sport
+—
+Gruppo @sport@diggita.com
+·
+Collection: Sport
+Formula 1
+—
+Gruppo @formula1@diggita.com
+·
+Collection: Formula 1
+Calcio
+—
+Gruppo @calcio@diggita.com
+·
+Collection: Il Calcio Su Mastodon
+Giochi e retrogames
+—
+Gruppo @giochi@diggita.com
+·
+Collection: Giochi e retrogames
+Video
+—
+Gruppo @video@diggita.com
+·
+Collection: Video
+Fotografia
+—
+Gruppo @foto@diggita.com
+·
+Collection: Foto su mastodon
+Scienze
+—
+Gruppo @scienze@diggita.com
+·
+Collection: Le Scienze
+Ambiente e mobilità sostenibile
+—
+Gruppo @ambiente@diggita.com
+·
+Collection: Ambiente e Mobilità sostenibile
+Astronomia e fantascienza
+—
+Gruppo @astronomia@diggita.com
+·
+Collection: Astronomia e SCI-FI
+Come partecipare:
+segui il gruppo che ti interessa. Per condividere un post con quella community, menziona nel messaggio il relativo indirizzo, per esempio
+@linux@diggita.com
+. Per evitare il cross-posting, è possibile indicare un solo gruppo per ogni post.
+Guida completa a gruppi e Collection
+.
+Altre raccolte:
+Le Voci di donne su Mastodon
+·
+Gli account Mastodon più attivi
+·
+Gli attivisti e gestori di Mastodon.uno
+·
+Directory del Fediverso
+·
+Starter Pack del Fediverso
+.
+Un impegno che va oltre la rete
+Con Fedimedia Italia APS partecipiamo a iniziative in Italia e in Europa per promuovere software libero e indipendenza digitale. Il 14 novembre 2026, a Bolzano, Fedimedia organizza in partnership con SFSCON la prima edizione italiana del
+Digital Independence Day
+.
+Scopri il programma
+.
+Strumenti e supporto
+Client web alternativo:
+Phanpy
+.
+Nextcloud personale da 20 GB per gli utenti attivi:
+richiedi un invito a Nextcloud
+.
+Traduzioni libere con LibreTranslate:
+OpenTranslate di Devol
+.
+Guide:
+Guida italiana a Mastodon
+·
+Guida al Fediverso
+.
+Supporto:
+Telegram Devol
+·
+Matrix Mastodon
+.
+Per conoscere anche gli altri servizi liberi disponibili:
+servizi.devol.it
+.
+Il Fediverso cresce grazie a chi lo sceglie
+Se anche tu pensi che la tecnologia debba essere al servizio delle persone, che i dati personali non siano una merce e che le comunità digitali meritino di essere indipendenti,
+Mastodon.uno è il posto giusto da cui iniziare.
+Contribuisci a costruire un Internet libero, indipendente e nostro.
+👉
+Iscriviti a Mastodon.uno
+Puoi anche
+sostenerci su Liberapay
+e contribuire a mantenere indipendenti i servizi digitali che abbiamo costruito insieme. Puoi anche
+offrirci un caffè
+.
+
+## CONTACT: info@mastodon.uno

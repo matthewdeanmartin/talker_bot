@@ -1,0 +1,59 @@
+=== POLICY REPORT: troet.cafe  - Mastodon (troet.cafe) ===
+
+## SERVER RULES
+- Keine Belästigung, Stalking und/oder Doxxing von anderen.
+
+- Rassismus, Antisemitismus, Sexismus oder Beschimpfungen haben hier nichts verloren.
+  Details: Das gilt in alle Richtungen, auch für Muslimfeindlichkeit.
+- Diskriminierung von Geschlechtern und sexuellen Minderheiten haben hier auch nichts verloren.
+- Extremistische Inhalte sind nicht erlaubt — unabhängig von der politischen Richtung. Dies umfasst nationalistische Propaganda, Nazi-Symbolismus und alle Inhalte, die die Menschenwürde herabsetzen oder zu Ausgrenzung aufrufen.
+  Details: Gilt für alle Formen von Extremismus: rechts, links, religiös oder anderweitig motiviert. Persönliche politische Meinungen und Kritik an Parteien oder Politikern sind erlaubt. Systematische Menschenfeindlichkeit, Remigrations-Rhetorik oder Gewaltverherrlichung nicht.
+- Aufrufe zu Gewalttaten sind verboten.
+
+- Nicht markierter sexueller Inhalt und/oder Gewaltdarstellungen in jeglicher Form sind nicht erlaubt.
+- Bots, die ohne ihre expliziten Anfragen mit Nutzer interagieren, werden gelöscht.
+
+- Übermässige Werbung / Spam / Spamflut von wiederholenden Tröts sind nicht erwünscht.
+- Falls du einen NSFW-Only Account erstellen möchtest, ziehe eventuell eine andere Instanz in Betracht. Wahrscheinlich sind wir leider nicht geeignet für dich.
+- Allgemeine Verstöße gegen geltendes Recht in Deutschland.
+- Gezieltes Misgendering, Deadnaming oder Werbung für sogenannte "Konversionstherapien" sind verboten.
+- Accounts, die vorrangig der organisierten Werbung für politische Parteien, Kampagnen oder Wahlkämpfe dienen, sind auf dieser Instanz nicht erwünscht. Persönliche politische Meinungsäußerung bleibt davon ausdrücklich unberührt.
+  Details: Diese Regel gilt parteineutral für alle Parteien. Entscheidend ist das Gesamtbild: Dient der Account vorrangig der Partei-Werbung (Sharepics, Kampagnen-Links, Wahlkampfmaterial)? Eigene politische Meinungen äußern ist kein Verstoß.
+- Gezielte Provokation, Sealioning (scheinbar höfliches, aber böswilliges Endlos-Hinterfragen) und systematisches Trolling sind nicht erlaubt.
+  Details: Es geht um systematisches Verhalten, nicht um einzelne unbequeme Beiträge. Anderer Meinung sein und das sachlich äußern ist kein Trolling. Gezieltes Aufmischen von Diskussionen ohne echtes Gesprächsinteresse schon.
+- Das bewusste und wiederholte Verbreiten von nachweislich falschen Informationen ist nicht erlaubt. Dies betrifft insbesondere Desinformation zu Gesundheit, Wahlen oder Krisen.
+  Details: Irrtümer sind menschlich — wer sich nach einem Hinweis korrigiert, verstößt nicht gegen diese Regel. Es geht um das bewusste, wiederholte Verbreiten von Falschinformationen (z.B. Verschwörungstheorien, Fake-News).
+- Erstelle keine Fake-Profile und gib dich nicht als eine andere Person oder Organisation aus. Parodie- und Fan-Accounts müssen klar als solche gekennzeichnet sein.
+  Details: Pseudonyme und anonyme Accounts sind erlaubt — das ist kein Identitätsbetrug. Verboten ist, sich gezielt als eine andere reale Person oder Organisation auszugeben und damit Verwechslungsgefahr zu erzeugen.
+- KI-generierte Inhalte (Texte, Bilder, Audio, Video) müssen als solche gekennzeichnet werden. Accounts, die ausschließlich KI-generierte Inhalte veröffentlichen, sind nicht erwünscht.
+  Details: Es geht um Transparenz, nicht um ein KI-Verbot. KI als Hilfsmittel nutzen (z.B. Übersetzung, Rechtschreibprüfung) erfordert keine Kennzeichnung. KI-generierte Bilder oder Texte, die als eigene Werke ausgegeben werden, schon.
+- Mir ist bewusst, dass ein Verstoß gegen eine der Serverregeln zur Löschung von einzelnen Beiträgen, oder der Stummschaltung/Löschung des gesamten Accounts führen kann und mit dem Anlegen eines Accounts akzeptiere ich alle Regeln. 
+
+## ABOUT / DESCRIPTION
+Impressum
+Martin Müller
+c/o Postflex #3517
+Emsdettener Str. 10
+48268 Greven
+Alternative Kontaktmöglichkeiten:
+E-Mail: helpdesk@troet.cafe
+Telefax: +49 89 944 647 62
+Bitte keine Pakete oder Päckchen senden - Die Annahme wird verweigert!
+Verhaltensregeln
+Wir haben für die Nutzung gewisse Serverregeln erstellt, die Ihr etwas weiter unten auf dieser Seite findet und die Ihr mit der Erstellung eines Accounts im troet.cafe akzeptiert. Bitte beachtet, andere Instanzen haben andere Regeln. Was hier erlaubt ist, kann dort verboten sein und umgekehrt. Wenn Ihr Verstöße erkennt, könnt Ihr diese über das Meldesystem melden. Bitte seit dort so genau wie möglich und gebt uns ggf. Zusatzinformationen, damit wir den Vorfall besser (und schneller) einordnen können. Damit helft Ihr uns. Bei Verstößen gegen die Serverregeln kann es zu einer Löschung der Beiträge und auch zur Löschung des verursachenden Accounts kommen. Bitte beachtet, dass es keine Rückmeldung gibt, was mit Eurer Meldung geschieht.
+Server
+Der Standort aller benötigten Server für das troet.cafe ist in Deutschland.
+Serverstatus
+Über https://monitor.martinmuc.de könnt Ihr einsehen, ob die Server derzeit erreichbar sind.
+Backups
+Aktuell wird von dem ganzen Server 1x täglich, mit wöchentlicher Rotation ein Snapshot erstellt. 
+Zusätzlich wird der gesamte Mastodon Datenbestand und alle Konfigurationsdateien
+ (Webordner, Datenbanken usw.) täglich verschlüsselt auf einen separaten Backupserver gesichert. Hier kommt ein anderer Backupserver als der  Snapshot-Server zum Einsatz. Diese inkrementellen Backups werden für die letzten 7 Tage und dann jeweils 4 wöchentliche Backups gespeichert.
+DAS KANN SICH IN ZUKUNFT ÄNDERN
+Ich werde dies hier, oder über einen Toot mitteilen.
+Spenden
+Unter
+https://martinmuc.de/spenden
+erfahrt Ihr die Gesamtkosten für den Betrieb und könnt auch eine Spende an mich richten.
+
+## CONTACT: helpdesk@troet.cafe

@@ -1,0 +1,167 @@
+=== POLICY REPORT: Mastodon en masto.es (masto.es) ===
+
+## SERVER RULES
+- Prohibidos discursos de odio (racismo, nazismo, transfobia...)
+- Respeta la legalidad española y alemana
+- Prohibido el «SPAM» y limitaciones al «crossposting»
+- Oculta y avisa del contenido sensible
+- Cuentas no personales pidan permiso para usar la red
+- El idioma principal de la cuenta debe ser el español, pero puede usar otros también
+- No moleste ni ofenda a otros usuarios
+- Prohibido contenido sexual con visibilidad pública (salvo arte no pornográfico)
+- Evite compartir intencionadamente información falsa considerada nociva para la sociedad
+
+## ABOUT / DESCRIPTION
+masto.es es una comunidad de la red social Mastodon, abierta a cualquier persona cuyo idioma principal sea el español.
+El objetivo de masto.es es facilitar la interacción con hispanohablantes en Mastodon en un ambiente amable y seguro. El equipo de moderación velará siempre por el cumplimiento de las normas para lograrlo, pero también se ruega la colaboración de los miembros.
+Este servidor no está afiliado ni respaldado por Mastodon GmbH ni Mastodon Inc.
+Recomendaciones
+Pulsa para mostrar
+El equipo de masto.es ofrece las siguientes recomendaciones (que no reglas) a la hora de interactuar con personas en esta u otras redes sociales.
+Sé amable con los demás.
+Recuerda que al otro lado de la pantalla hay una persona como tú, con sentimientos.
+Piensa antes de criticar.
+Una crítica mal encajada puede arruinarle la vida a una persona. Si vas a criticar, empieza elogiando los aspectos positivos.
+Evita las discusiones inútiles.
+Por regla general, no convencerás a nadie en Internet. Tu energía estará mejor invertida en tareas más productivas.
+Interésate sinceramente por los demás.
+Una red social no es «social» si solo venimos a hablar de nosotros mismos. Muestra interés por los demás y recibirás interés de vuelta.
+Reglas detalladas
+Pulsa para mostrar
+Las siguientes reglas son de obligado cumplimiento para las personas registradas en masto.es. El incumplimiento de una regla resultará en un aviso que podrá convertirse en una expulsión si no se corrige el comportamiento. En casos de discurso de odio la expulsión podría ser inmediata, sin aviso previo.
+Prohibidos discursos de odio
+Se considera discurso de odio a cualquier acción comunicativa que tiene como objetivo promover y alimentar una opinión dogmática y destructiva hacia personas por motivos raciales, étnicos, religiosos, de origen nacional, de orientación o identidad sexual, de discapacidad, etc.
+Prohibido el «SPAM» y limitaciones al «crossposting»
+Los siguientes comportamientos son considerados SPAM en este servidor:
+— Publicación repetida de enlaces externos (especialmente a otras redes sociales).
+— Excesiva promoción de productos o servicios.
+— Comenzar a publicar enlaces o archivos multimedia sin presentarse ni rellenar el perfil.
+— Publicar con demasiada frecuencia, especialmente archivos multimedia.
+— Publicar sin seguir ni interactuar con nadie.
+El «crossposting» (publicación desde otras plataformas) está permitido, pero con limitaciones. Para evitar ser considerado SPAM, sólo debe usarse para compartir publicaciones propias, y no podrá contener enlaces al sitio original (por lo que no se pueden incluir, por ejemplo, las publicaciones de otras cuentas o citas que se hagan en otras redes). Además, las cuentas de miembros con «crossposting» activado que no interactúen con nadie serán eliminadas.
+Oculta y avisa del contenido sensible
+En Mastodon, es costumbre publicar cierto tipo de contenido sensible bajo una advertencia de contenido (botón de un cierre de admiración en un triángulo o diálogo). Esto se hace para evitar que contenido no apropiado llegue a ojos de personas a las que podría afectar negativamente.
+Específicamente, en esta masto.es es obligatorio publicar bajo advertencia de contenido lo siguiente:
+— Imágenes o contenido sobre violencia.
+— Fluidos corporales como la sangre.
+— Daños físicos graves, como heridas visibles.
+— Animales gravemente heridos o mutilados.
+No es obligatorio, pero es recomendable, publicar también el siguiente contenido bajo advertencia de contenido:
+— Contenido sobre política actual (si es un tema molesto/polémico/incendiario).
+— El destripado («spoiler») de series, libros, o películas.
+— Fotos con contacto visual.
+— Fotos de comida, especialmente comida no vegana.
+Esta regla no es aplicable para publicaciones con ajuste de privacidad «Seguidores» o «Personas específicas».
+Respeta la legalidad española y alemana
+Ya que el país del propietario es España, y el país donde se aloja el servidor (actualmente) es Alemania, se espera de los miembros que cumplan con la legalidad de ambos países.
+El idioma principal de la cuenta debe ser el español, pero puede usar otros también
+La idea de masto.es es promover la interacción entre hispanohablantes. No obstante, entendemos la necesidad de comunicarse también en otros idiomas (especialmente en inglés y lenguas regionales de países hispanoparlantes), así que también puede usar masto.es para publicar en otros idiomas, siempre que no publique únicamente en idiomas distintos al español.
+Si quiere crear una cuenta para publicar únicamente o mayormente en otro idioma le recomendamos que escoja otra comunidad en
+instances.social
+Esta regla solo aplica a publicaciones con ajuste de privacidad «Pública».
+Cuentas no personales pidan permiso para usar la red
+masto.es ofrece sus servicios gratuitamente a personas individuales, costeando los servicios a base de donaciones o directamente del bolsillo del propietario. Si quiere utilizar masto.es para una cuenta no personal (como una organización o empresa, con o sin ánimo de lucro) debe contactar con el administrador para pedir permiso (le llegará un mensaje de bienvenida al registrarse).
+Si quieres alojar una cuenta bot en masto.es, puedes esperar las siguientes condiciones:
+— Que publique con ajuste de privacidad «Pública silenciosa» para no saturar nuestra cronología pública.
+— Que active la eliminación automática de publicaciones entre 1 y 3 meses para hacer un uso responsable de los recursos del servidor.
+— Que respete la etiqueta #nobot de los demás perfiles (en este y otros servidores), siempre que haya interacción con los mismos.
+— Y por supuesto, que respete las demás reglas.
+No moleste ni ofenda a otros usuarios.
+Esta es una regla de convivencia básica, que se incluye en caso de que sea necesario tomar medidas contra una cuenta problemática. No obstante, se recomienda hacer uso de las herramientas para bloquear y silenciar, en lugar de reportar a una cuenta.
+Esta regla también limita la técnica del «joseo». La técnica del «joseo» consiste en parafrasear una publicación ajena, modificando ligeramente su contenido o citando un autor distinto, a modo de parodia.
+El «joseo», aunque no tenga ánimo de ofender, puede ser realmente molesto para personas que no estén familiarizadas con él. Se pide a los miembros que sólo usen el «joseo» con personas con las que tengan confianza o con consentimiento previo.
+Prohibido contenido sexual con visibilidad pública (salvo arte no pornográfico)
+Esta regla aplica únicamente a las publicaciones con ajuste de privacidad «Pública». Las publicaciones pueden contener contenido sexual si tienen ajuste de privacidad «Pública silenciosa», «Seguidores» o «Personas específicas».
+Con arte pornográfico nos referimos a aquel que tenga como fin la excitación sexual (ejemplo: «ecchi» / «hentai» ) y no la expresión artística (ejemplo: la maja desnuda).
+Evite compartir intencionadamente información falsa considerada nociva para la sociedad
+Catalogamos «información nociva» EXCLUSIVAMENTE información que:
+— Niegue el holocausto.
+— Ponga en riesgo la salud de las personas (y sí, esto incluye anti-vacunas y negacionistas).
+— Niegue el cambio climático.
+— Justifique el terrorismo de estado.
+Lo que no esté en la lista anterior no será objeto de censura (aunque la lista podría ampliarse si surge la necesidad). Las cuentas serán advertidas si publican información de este tipo una vez, y suspendidas en caso de que se dediquen mayormente a la difusión de información nociva.
+Modificaciones del servidor
+Pulsa para mostrar
+Estas son las modificaciones que se han aplicado a este servidor frente a un servidor de Mastodon sin modificar:
+— Ampliación del límite de caracteres en una publicación a 2000 caracteres (por defecto: 500).
+— Límite de caracteres para el apodo incrementado a 100 (por defecto: 30. Esto es útil para que quepan más emojis personalizados).
+— Límite de caracteres para la biografía incrementado a 1000 caracteres (por defecto: 500).
+— Límite de opciones para encuestas incrementado a 20 (por defecto: 4).
+— No se muestran impulsos duplicados si no hay al menos 400 publicaciones entre uno y otro (por defecto: 40).
+— El tema web original se ha modificado para resaltar mejor las menciones y etiquetas.
+— Tema opcional incluido
+Mastodon Bird UI
+— Tema opcional incluido
+Tangerine UI
+— Tema opcional incluido:
+Cyberpunk Neon.
+—
+Lista de emojis personalizados
+— Búsqueda por texto libre activada.
+El código del servidor con sus modificaciones está
+accesible en GitHub.
+Listado de bots
+Pulsa para mostrar
+Listado de bots oficiales:
+—
+Apreciabot
+—
+Citabot
+—
+Efeméridesbot
+—
+Estadisticas
+—
+FediTree
+—
+Insultabot
+—
+MachadoBot
+—
+MachadoBot Express
+—
+Falsos Mitos
+—
+¿Sabías que...?
+—
+Chess Puzzle
+—
+FediVERSOS
+—
+Jaume Perich
+—
+Callejero Facha
+Otros bots destacables:
+-
+Fedimapa
+-
+El Frinkaedro
+Contribuciones y financiación
+Pulsa para mostrar
+Este servidor de Mastodon es gratuito y libre de publicidad para todos sus usuarios. Pero mantener el servidor en funcionamiento y ampliarlo para acoger nuevos usuarios no sale gratis.
+Se agradece que aquellos miembros que puedan contribuir con donaciones apoyen al administrador para que masto.es pueda sostenerse en el tiempo y prosperar. Para ello tenéis tres vías:
+-
+Apoyar el servidor en Patreon
+-
+Apoyar el servidor en Ko-fi
+-
+Apoyar el servidor en Liberapay
+Las donaciones que se reciban se invertirán en cubrir los costes del servidor. Cualquier excedente se almacenará para cubrir gastos futuros o ampliar el servidor. Si hay suficiente excedente acumulado, es posible que desviemos una parte para financiar otros proyectos del fediverso que lo necesiten más. Los gastos e ingresos del servidor pueden ser consultados en
+finanzas.masto.es
+.
+Aunque el balance acumulado sea negativo, el servidor seguirá en funcionamiento siempre que el techo de gasto que el administrador asume no supere los 300€/año. En caso de cierre de servidor por falta de fondos u otra razón, se anunciará con 3 meses de antelación para que los miembros puedan planificar la mudanza de sus cuentas.
+Política de servidores silenciados/bloqueados
+Pulsa para mostrar
+Razones por la que silenciaremos servidores:
+- Alojar cuentas de «spam» (puede que los silenciemos solo temporalmente hasta que resuelvan el problema).
+- Alojar cuentas automatizadas que publiquen en las líneas de tiempo públicas.
+- Alojar contenido sexual visible en las líneas de tiempo públicas.
+Razones por la que bloquearemos servidores:
+- Acoso de uno o varios de sus usuarios sin moderar.
+- No moderar discursos de odio.
+- Alojar contenido ilegal.
+- Crear «cuentas espejo» de nuestros usuarios sin su consentimiento explícito en redes ajenas al Fediverso.
+- Replicar contenido de X/Twitter, con la excepción de bird.makeup (para evitar duplicados).
+En cualquier otro caso, se recomienda usar las herramientas a su disposición, con las que pueden silenciar y bloquear individualmente servidores y cuentas sin nuestra intervención.
+
+## CONTACT: administracion@masto.es

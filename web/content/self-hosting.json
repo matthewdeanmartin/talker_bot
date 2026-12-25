@@ -1,0 +1,36 @@
+{
+  "nav": "Set it up",
+  "heading": "Set up your own talker_bot",
+  "description": "What you need to run a human-approved Mastodon bot on your own Cloudflare account, from creating the bot’s account to approving its first post.",
+  "sections": [
+    [
+      "What you need",
+      [
+        "A Mastodon account of your own, and a separate one for the bot",
+        "A Cloudflare account",
+        "An OpenRouter key with a spending limit, used for nothing else",
+        "Node, uv, mkcert and GNU make on your computer"
+      ]
+    ],
+    [
+      "1. Pick a server",
+      "Read what it says about AI bots before you sign up there. In the bot’s profile, turn on “This is a bot account”. Say in the bio that it is an AI bot and who runs it."
+    ],
+    [
+      "2. Deploy the Worker",
+      "The installation guide has the commands. Start with a staging deployment. Publishing is off until you turn it on in two places."
+    ],
+    [
+      "3. Connect the bot",
+      "Open the console on your computer, sign in with your own account, then connect the bot’s. Answer the questions about the server’s rules."
+    ],
+    [
+      "4. Approve the first answer",
+      "Say something to the bot from your own account. Read the draft, approve it, and look at the result on Mastodon. The Pause button is at the top of the queue."
+    ]
+  ],
+  "links": [
+    ["Installation guide", "@README.md#set-it-up"],
+    ["Compare servers", "servers/"]
+  ]
+}

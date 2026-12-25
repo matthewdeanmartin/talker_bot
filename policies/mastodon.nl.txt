@@ -1,0 +1,32 @@
+=== POLICY REPORT: Mastodon.nl door Stichting Activityclub (mastodon.nl) ===
+
+## SERVER RULES
+- Heb respect voor elkaar
+- Geen links of referenties naar racistische, hatelijke of offensieve content
+- Geen accounts en toots die nodeloos ongefundeerd zijn
+- Geen zaken die in Nederland illegaal zijn
+- Geen reclame en spam
+- Bij herhaling provoceren of uitlokken (trolling) is niet toegestaan.
+- Geautomatiseerd postende accounts zijn alleen toegestaan na overleg met support.
+
+## ABOUT / DESCRIPTION
+Nederlands:
+Je financiële bijdrage is welkom via de bunq link:
+https://bunq.me/StichtingActivityclub
+. Je kunt ook (gepland) overmaken naar bunq account NL61 BUNQ 2119 2793 14 t.n.v. Stichting Activityclub
+De primaire taal van deze server is Nederlands, account-aanvragen in het Engels worden alleen bij hoge uitzondering goedgekeurd.
+English:
+Your financial contribution is welcomed via the bunq link:
+https://bunq.me/StichtingActivityclub
+. You can also make a (re-occurring) payment directly to bunq account NL61 BUNQ 2119 2793 14
+This servers primary language is Dutch, account-requests in English are only accepted as an exception. Make sure to explain why you belong on a Dutch server if you do decide to request an account.
+Mastodon.nl rules in English:
+Respect each other
+No links or references to content that is racist, hate speech or otherwise deemed offensive (ultimately to be decided by the admin)
+No accounts or toots that are needlessly unsubstantiated
+No things that are illegal in the Netherlands
+No advertising and no spam
+Repeated provocation (trolling) is not allowed
+Accounts that do automated posting are only allowed after contact with support
+
+## CONTACT: team@mastodon.nl

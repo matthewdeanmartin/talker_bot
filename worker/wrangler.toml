@@ -1,0 +1,91 @@
+name = "talker-bot"
+main = "src/index.ts"
+# Capped by the workerd bundled with @cloudflare/vitest-pool-workers. Raise both together.
+compatibility_date = "2026-08-22"
+
+# Top level is production. [env.staging] is staging. Top-level keys must stay
+# above the [[...]] tables.
+workers_dev = true
+preview_urls = false
+
+[version_metadata]
+binding = "WORKER_VERSION"
+
+[limits]
+cpu_ms = 100
+
+[observability]
+enabled = true
+
+# OAuth callbacks carry codes in the query string, so request URLs stay out of logs.
+[observability.logs]
+invocation_logs = false
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+# One job at a time: pacing and drafting never race themselves.
+[[queues.producers]]
+binding = "JOBS"
+queue = "talker-bot-jobs"
+
+[[queues.consumers]]
+queue = "talker-bot-jobs"
+max_batch_size = 1
+max_batch_timeout = 1
+max_concurrency = 1
+
+[secrets]
+required = ["OWNER_ACTORS", "TOKEN_MASTER_KEY", "OPENROUTER_API_KEY"]
+
+[vars]
+ENVIRONMENT = "production"
+OWNER_UI_ORIGIN = "https://talkerbot.localhost:8844"
+MCP_CLIENTS = "[]" # [{"id":"my_agent","callback":"https://..."}]
+# First half of the live gate: "off", "mock" (loopback servers only) or "on".
+# The second half is the Live switch in the owner UI.
+LIVE = "off"
+ALLOW_HTTP_LOOPBACK = "false" # Dev and tests only: allows http://127.0.0.1 servers.
+
+[[d1_databases]]
+binding = "DB"
+database_name = "talker_bot"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[env.staging]
+name = "talker-bot-staging"
+workers_dev = true
+preview_urls = false
+
+[env.staging.version_metadata]
+binding = "WORKER_VERSION"
+
+[env.staging.triggers]
+crons = ["*/5 * * * *"]
+
+[[env.staging.queues.producers]]
+binding = "JOBS"
+queue = "talker-bot-jobs-staging"
+
+[[env.staging.queues.consumers]]
+queue = "talker-bot-jobs-staging"
+max_batch_size = 1
+max_batch_timeout = 1
+max_concurrency = 1
+
+[env.staging.secrets]
+required = ["OWNER_ACTORS", "TOKEN_MASTER_KEY", "OPENROUTER_API_KEY"]
+
+[env.staging.vars]
+ENVIRONMENT = "staging"
+OWNER_UI_ORIGIN = "https://talkerbot.localhost:8844"
+MCP_CLIENTS = "[]"
+LIVE = "off"
+ALLOW_HTTP_LOOPBACK = "false"
+
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "talker_bot_staging"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"

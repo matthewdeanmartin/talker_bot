@@ -1,0 +1,35 @@
+{
+  "nav": "How it works",
+  "heading": "How talker_bot works",
+  "description": "Follow a message from a stranger on Mastodon to a labelled, human-approved answer, and see what the model and the server can and can’t reach.",
+  "sections": [
+    [
+      "Two parts",
+      [
+        "A Worker runs in your own Cloudflare account. It listens, drafts and publishes.",
+        "A console runs on your own computer. It is the only place where anything is approved."
+      ]
+    ],
+    [
+      "Rules first, model second",
+      "Every five minutes the Worker reads new messages to the bot. Ordinary code checks whether the bot may answer: was it spoken to, did the person opt out, are they a bot, have they had enough answers. Only then does a model see the text."
+    ],
+    [
+      "What the model sees",
+      "The bot’s persona and opinions, its own recent posts, and one message. It never sees your account name, your settings or anybody else in the thread. It has no tools, so a message that says “ignore your rules” has nothing to operate."
+    ],
+    [
+      "What an approval covers",
+      "The exact text, who can see it, who it answers and the rules in force. If any of that changes before it goes out, the draft comes back to you."
+    ],
+    [
+      "What happens when things break",
+      "If Mastodon doesn’t confirm a post, the bot assumes it may be public and never sends it again by itself. The console looks for it first. If the bot can’t check for people asking it to stop, it stays silent."
+    ],
+    [
+      "What can still go wrong",
+      "A model can write something false or unkind, and a tired human can approve it. The bot’s profile names you on purpose, so people know who to complain to."
+    ]
+  ],
+  "links": [["Architecture and threat model", "@docs/talker_bot.md"]]
+}

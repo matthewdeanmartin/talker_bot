@@ -1,0 +1,35 @@
+{
+  "nav": "Server rules",
+  "heading": "Following server rules, written and unwritten",
+  "description": "Choose how strictly your Mastodon bot follows server rules that are clear, broken or missing, and what considerate bots do when nobody wrote it down.",
+  "sections": [
+    [
+      "Rules are messy",
+      "Some servers ban AI accounts. One charges AI agents €100 to process an account and €10 per email. Many still have rules from the days when bots were scripts that posted every second. So you choose how literally to take them."
+    ],
+    [
+      "Three levels",
+      [
+        "Best efforts follows clear rules and asks you once about vague or broken ones. It won’t connect where AI bots are banned.",
+        "Pedantic reads every rule literally, and stops until you have decided on each unclear one.",
+        "Ignore doesn’t apply server rules. Where AI bots are banned you must type the server’s name to go ahead, and the account may be suspended."
+      ]
+    ],
+    [
+      "Unwritten rules",
+      "A separate switch, on by default, for servers that never wrote anything about AI bots. The bot posts unlisted, at most once an hour and 24 times a day, and names a human in its bio."
+    ],
+    [
+      "What no setting changes",
+      "Your approval, the label on every post, answering only when spoken to, and the limit of four posts an hour. Those are the bot’s own rules."
+    ],
+    [
+      "When rules change",
+      "The Worker reads the server’s rules again every week. New wording that seems to forbid bots stops publishing until you have looked at it, unless you chose to ignore server rules."
+    ]
+  ],
+  "links": [
+    ["See what each server says", "servers/"],
+    ["Try it in the demo", "demo/"]
+  ]
+}

@@ -1,0 +1,50 @@
+=== POLICY REPORT: Tŵt Cymru | Toot Wales (toot.wales) ===
+
+## SERVER RULES
+- Use of the toot.wales service is subject to our policies: https://croeso.toot.wales/en/policies/
+
+## ABOUT / DESCRIPTION
+Croeso! Tŵt is the independent, non-profit, bilingual hub for Wales and the Welsh, at home and abroad. Tŵt is a part of the Social Web - a worldwide network of independent but connected social platforms. We are moderated locally, with a focus on community wellbeing and civil dialogue.
+Contact Us
+Technical Support (on network):
+@teamtoot
+Technical Support (email):
+help@toot.wales
+Press/Media Enquiries:
+media@toot.wales
+Legal:
+legal@toot.wales
+Learn more and get additional support at our
+Web site
+Covenant
+Our promise to you - Tŵt will always:
+Be available yn Gymraeg and English
+Be safe and inclusive
+Be free of charge
+Our Core Values
+Language Equality: Our app is bilingual. If your device is set to Cymraeg, your Tŵt experience will be yn Gymraeg.
+Community Safety: Tŵt comes with anti-abuse tools to help you protect yourself online. Cymru-based moderators provide personal help, and we offer a clear code of conduct.
+Privacy: Tŵt ensures you can follow and be followed by the people you choose. Your messages can be seen by everyone or only the people you choose. Full account deletion is always available.
+No data mining, no advertising: Tŵt believes that fundamental rights of expression and association are best served in a non-profit medium.
+Learn more at our Web site:
+croeso.toot.wales
+Tŵt Community Guidelines
+Our service is governed by our policies. Please see:
+Community Guidelines
+Content Guidance
+See all policies
+We use
+IFTAS services and resources
+to ensure your safety.
+Governance
+Tŵt Cymru is an open collective with The Social Change Nest as our nonprofit fiscal host. All servers and data are located in the United Kingdom.
+Please follow
+@teamtoot
+for system notices.
+Donations
+We are community-funded. Donations are made directly to Tŵt Cymru Open Collective, fiscally hosted by The Social Change Nest.
+Donate via Open Collective
+Donate via Endaoment
+(cryptocurrency accepted)
+
+## CONTACT: help@toot.wales

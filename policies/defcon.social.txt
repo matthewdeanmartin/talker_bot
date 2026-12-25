@@ -1,0 +1,27 @@
+=== POLICY REPORT: DEF CON Social (defcon.social) ===
+
+## SERVER RULES
+- No toxic behavior
+  Details: No racism, sexism, homophobia, transphobia, ableism, xenophobia, casetism, supremacy, impersonation and edge-lord behavior such as trolling, dogpiling, sealioning, harassment, doxing, incitement to violence. Do not make users feel uncomfortable, unwelcome, or afraid
+- Don't break laws here
+  Details: Don't ask others to break laws here, or admit to breaking laws
+- Pornography, Nudity, Gore, illegal content, spam & commercial advertising are forbidden
+  Details: Promoting your own projects in moderation is OK
+- No impersonation or undeclared automated accounts
+  Details: Don't claim to be Taylor Swift when you aren't. Mark your account as type "Bot" if you are automatically posting
+- You must be at least 13 years old
+  Details: We want to comply with regulations such as the US Child Online Protection Act (COPA), the California Consumer Privacy Act (CCPA), and the UK Age-Appropriate Design Code (AADC)
+
+## ABOUT / DESCRIPTION
+At DEFCON.social it’s not about how you look or how hard you meme but about your ideas, observations, and what kind of person you are that matters. Explore issues, ask questions, say what's on your mind and make friends along the way.
+The DEFCON.social support website is here:
+https://www.defcon.social
+More information about us:
+https://defcon.org/
+https://media.defcon.org/
+https://reddit.com/r/defcon
+https://en.wikipedia.org/wiki/DEF_CON
+DMCA Information:
+https://defcon.org/html/links/dc-dmca.html
+
+## CONTACT: support@defcon.social

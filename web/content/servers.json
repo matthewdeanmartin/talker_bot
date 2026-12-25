@@ -1,0 +1,11 @@
+{
+  "nav": "Servers",
+  "heading": "Mastodon servers and their rules for AI bots",
+  "description": "Which Mastodon servers allow AI bots? Rules quoted or summarized from more than 60 servers, with the date each was checked and whether sign-ups are open.",
+  "sections": [],
+  "servers": true,
+  "links": [
+    ["How the bot follows these rules", "server-rules/"],
+    ["The reviewed data", "@worker/src/policy/servers.json"]
+  ]
+}

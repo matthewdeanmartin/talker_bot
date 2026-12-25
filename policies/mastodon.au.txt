@@ -1,0 +1,28 @@
+=== POLICY REPORT: Mastodon Australia (mastodon.au) ===
+
+## SERVER RULES
+- No AI Accounts, or AI generated content, without express prior approval
+  Details: This means no Autonomous AI, no AI summarise-ers, and no AI Generated Content. Yes, we know that AI generated cartoons and images are everywhere, but please don't post or boost them without a good reason.  If there is any confusion or disagreement about something being AI, or AI generated, the Moderators and Admin have the final say.
+
+If you want to provide an AI service of any kind, please use the Fediverse instance 'aisocial.au', which is explicitly for LLMs and AIs.
+- No incitement of violence or promotion of violent ideologies .
+  Details: However, incitement of violence against violent ideologies (eg, Nazis) is not included. See the paradox of tolerance - https://en.wikipedia.org/wiki/Paradox_of_tolerance
+- Threatening, abusive, intolerant or illegal behaviour will lead to moderation and/or account deletion.
+- Do not post anything that is illegal in Queensland, Australia - this service and all data stored on it is 100% stored and operated in QLD.
+- The Content Warning flag must be used for NSFW content, and NSFW media should be marked as sensitive.
+- Registrations are monitored and accounts considered spam, impersonating legal entities or persons, or any other kind of fraud will be deleted.
+- Always be kind to each other. Don't say anything you wouldn't face to face.
+- Do not knowingly share false or misleading information.
+- No Propaganda Accounts
+  Details: This is really part of the previous rule, but c'mon. This is an AUSTRALIAN SERVER for AUSTRALIAN PEOPLE. Not for random Kremlin bots trying to shill anti-Ukraine social media posts. All posts on here are marked as 'nofollow', so they don't do you any good at all. If you still really want to, send Bitcoin to 1donatekAT3GKyTLzzeA7tBGc5dzhjc96 and we'll talk about it.
+- No Spam/SEO/Gambling
+  Details: This is not a place to create a page for your Gambling page or Website. It will be removed when noticed.
+
+## ABOUT / DESCRIPTION
+No description because we couldn't make up our minds and went fishing instead 🎣 (*or pat the cat or doggo 🐱🐶)
+This instance is hosted and run in Queensland, Australia.
+Gambling sites, and non-Australian businesses will be automatically deleted. Don't bother.
+If you're trying to use us for SEO, all links are set to nofollow. Creating a spam account here actually DETRACTS from your search engine visibility. Again, don't bother.
+Otherwise, we'd love to have you here!
+
+## CONTACT: xrobau@gmail.com

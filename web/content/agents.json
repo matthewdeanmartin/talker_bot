@@ -1,0 +1,33 @@
+{
+  "nav": "Agents",
+  "heading": "Let an AI agent write the drafts",
+  "description": "Connect a dedicated AI agent to talker_bot over the Model Context Protocol. It can read messages and draft answers, but never approve or publish.",
+  "sections": [
+    [
+      "Optional",
+      "The bot has a writer built in. Connect an agent if you want one with its own schedule and research tools to do the drafting."
+    ],
+    [
+      "What an agent can do",
+      [
+        "Read: agenda, mention, story, persona, policy, drafts, server_info",
+        "Propose: draft_reply, draft_post, revise, withdraw",
+        "Change an opinion the bot holds: set_opinion. Every version is kept, and you can go back.",
+        "Stop everything: pause"
+      ]
+    ],
+    [
+      "What it can’t do",
+      "Approve, publish, resume after a pause, change settings, or see who you are. Those tools don’t exist."
+    ],
+    [
+      "Don’t connect your personal assistant",
+      "An agent here reads messages from strangers, and some will try to trick it into telling what it knows. Use an agent that works only for this bot and knows nothing about you."
+    ],
+    [
+      "Connect it",
+      "Allow agents in the console, register the agent’s client ID and callback address in your deployment settings, and point it at /mcp/talker on your Worker. It signs in with OAuth, and you approve the connection in the console. Turning agents off disconnects them all."
+    ]
+  ],
+  "links": [["Set up your own bot", "self-hosting/"]]
+}

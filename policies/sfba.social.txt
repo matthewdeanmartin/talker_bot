@@ -1,0 +1,40 @@
+=== POLICY REPORT: SFBA.social (sfba.social) ===
+
+## SERVER RULES
+- Do not use slurs or racist, sexist, homophobic, transphobic, ableist or otherwise discriminatory or hateful jokes or language; or promote white supremacy, anti-Semitism, transphobia, casteist, or other hateful ideologies.
+- Do not post content that is illegal in the USA or California.
+  Details: This includes unlicensed media. We will remove copyrighted content in response to a valid DMCA notice per our policy.
+- Do not harass anyone, participate in group harassment of anyone, or otherwise engage in name calling or personal attacks.
+- Do not post or threaten to post other people’s personally identifying information (“doxxing”).
+- Do not tone police.
+- Do not “shitpost” hateful content
+  Details: While humorous posts are allowed, even encouraged, “shitposting” is not an exception to rules 1 or 3. There are no ironic slurs.
+- Do not sell or promote cryptocurrencies or NFTs.
+- Do not litigate moderation decisions on the timeline. 
+  Details: You can direct message @moderators with concerns.
+- Mark content that contains nudity, gore, violence, etc. as sensitive and clearly label it with a content warning and/or hashtag.
+- Do not post spam.
+  Details: There is additional information about what SFBA.social considers spam on the information hub: https://hub.sfba.social/2024/07/05/sfba-social-spam-policy/
+- Organizations must be based in the SF Bay Area.
+  Details: See our Corporate and Organization policy for more details.
+https://hub.sfba.social/governance/corporate-and-organization-accounts-on-sfba-sites/
+
+## ABOUT / DESCRIPTION
+Welcome to SFBA.social!
+We are the regional Mastodon instance for the San Francisco Bay Area. Everyone is welcome - Current/past Bay Area citizens, Bay Area admirers, and people who want to move here one day :-)
+Yay-Area Resident?
+Signs you are from the SF Bay Area:
+http://www.daveyd.com/sanfranpol.html
+https://www.theodysseyonline.com/18-signs-grew-san-francisco
+Contributions
+Our Admin/Mod team members are all volunteers. The costs for hosting this instance are running at about $750/month.
+Please consider contributing to our Instance:
+https://ko-fi.com/sfba_fedi
+More Information
+More information is available on the
+SFBA Community Hub
+To submit a copyright claim, visit the
+DMCA Requests
+page on our community hub.
+
+## CONTACT: support@sfba.social

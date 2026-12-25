@@ -1,0 +1,28 @@
+=== POLICY REPORT: Piaille (piaille.fr) ===
+
+## SERVER RULES
+- Conformément aux lois françaises et à la jurisprudence, les contenus pédopornographiques, y compris sous forme dessinée, sont illégaux et seront supprimés, et les comptes concernés bloqués (si distants) ou supprimés (si local).
+- La nudité, les contenus érotiques, pornographiques ou visiblement violents doivent être marqués avec le drapeau "sensible / sensitive". Les comptes ne respectant pas cette règle seront supprimés
+
+- La publicité, sous forme répétée et/ou intrusive (faisant mention d'autres utilisateur·ices), n'est pas acceptée. Les comptes concernés seront rendus invisibles aux flux locaux et fédérés, ou supprimés, selon la gravité de la situation.
+- Approchez les personnes avec précaution et politesse. Si une personne vous demande d'arrêter de la mentionner ou qu'elle exprime ne plus vouloir participer à une discussion, arrêtez immédiatement.
+- Est interdit tout propos reproduisant des comportements oppressifs visibles dans la société ( par exemple : racisme, sexisme, lgbtphobie, validisme )
+
+- Sont interdits les avances ou propositions à caractères sexuels non-sollicitées.
+
+- Sont interdit toute conduite, en public ou en privé, ayant pour but de traquer, harceler ou intimider d'autres personnes.
+
+- Il est interdit de rassembler, publier, disséminer les informations personnelles d'une autre personne sans son autorisation explicite.
+
+- Il est interdit de poursuivre une conversation ou inciter une personne à poursuivre une interaction avec une personne ayant réclamé la cessation de ladite interaction. Cela peut être considéré comme du harcèlement, indépendamment de la confidentialité employée.
+
+- Est interdit toute tentative de retournement d’une oppression systémique. Par exemple : « racisme anti-blanc », « sexisme anti-homme », « hétérophobie », « cisphobie ».
+
+- Il est interdit de tenir des propos diffamatoires, calomnieux, ainsi que toute désinformation avec intention de tromper (le gorafi ou the onion sont donc autorisés).
+- Les profils satiriques et les comptes automatisés (bots) doivent être mentionnés comme tels dans leur description publique. Plus d'informations sur la politique de Piaille vis-à-vis des bots : https://blog.piaille.fr/les-regles-de-piaille-relatives-aux-bots/.
+- La publication de contenus générés totalement ou en partie par des outils d'intelligence artificielle (textes, images, sons, code informatique...) est découragée sur Piaille. Le cas échéant, les contenus générés par IA doivent être labellisés comme tels dans le corps de leurs messages.
+
+## ABOUT / DESCRIPTION
+Piaille.fr est un serveur mastodon public francophone accessible à toutes et à tous.
+
+## CONTACT: admin@piaille.fr

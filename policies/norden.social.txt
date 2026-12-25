@@ -1,0 +1,50 @@
+=== POLICY REPORT: norden.social (norden.social) ===
+
+## SERVER RULES
+- Respektvoller Umgang
+  Details: Sei freundlich und respektvoll. Persönliche Angriffe, Beleidigungen oder herablassendes Verhalten werden nicht toleriert.
+- Keine Diskriminierung
+  Details: Diskriminierung oder Hass aufgrund von Herkunft, Geschlecht, sexueller Orientierung, Geschlechtsidentität, Behinderung, Einschränkungen (Ableismus), Religion oder anderen persönlichen Merkmalen sind verboten.
+- Einhaltung von Gesetzen und Urheberrechten
+  Details: Veröffentliche keine illegalen Inhalte oder Materialien, die Urheberrechte verletzen. Solche Beiträge werden entfernt, und wiederholte Verstöße können zur Kontosperrung führen.
+- Schutz der Privatsphäre
+  Details: Teile keine persönlichen Daten ohne ausdrückliche Zustimmung der betroffenen Personen. Überlege sorgfältig, welche Informationen du öffentlich machst.
+- Kennzeichnung anstößiger und nicht jugendfreier Inhalte
+  Details: Markiere Inhalte, die als anstößig oder jugendgefährdend gelten, mit einer Inhaltswarnung und (zum Beispiel per Hashtag) als “NSFW” (Not Safe for Work). Beachte, dass unsere Instanz möglicherweise nicht für Accounts geeignet ist, die ausschließlich jugendgefährende Inhalte teilen.
+- Automatisierte Beiträge
+  Details: Automatisierte Inhalte wie Bots oder Crossposts müssen als “Öffentlich (Still)” veröffentlicht werden. Konten, die ohne aktive Teilnahme ausschließlich automatisierte Inhalte posten, können entfernt werden.
+- Keine Belästigung oder Spam
+  Details: Belästigung, Mobbing, unerwünschte Kontaktaufnahmen, Spam oder die Verbreitung von Schadsoftware sind untersagt.
+- Verbot extremistischer Inhalte
+  Details: Inhalte mit Nazi-Symbolik, extremistischer Propaganda oder Hassrede sind strengstens verboten.
+- Authentizität bewahren
+  Details: Erstelle keine Fake-Profile und gib dich nicht als jemand anderes aus.
+- Keine absichtliche Verbreitung von Falschinformationen
+  Details: Das bewusste Verbreiten von falschen Informationen, die der Community oder der Gesellschaft schaden könnten, ist verboten.
+- Bildbeschreibungen
+  Details: Keine Pflicht, aber um allen Nutzer*innen eine Teilhabe an Medien zu ermöglichen wäre es toll, wenn du deine Bilder und Videos mit Bildbeschreibungen (Alt-Texten) ergänzen würdest.
+Diese müssen nicht lang sein, sollten jedoch wenigstens eine kurze, sinnvolle Beschreibung des Dargestellten enthalten. 
+So erfahren z.B. Personen mit einer visuellen Einschränkung, worum es in deinem Post geht.
+
+## ABOUT / DESCRIPTION
+Unterstützen
+Diese Instanz zu betreiben kostet (leider) Geld. Unsere Admins und Moderatoren erhalten zwar kein Geld, wir freuen uns aber dennoch über Unterstützung, um alles weitere wie Domain und Hosting bezahlen zu können.
+Unsere Töpfe im Internet:
+norden.social e.V
+DE04430609671335766600
+GENODEM1GLS
+GLS Gemeinschaftsbank eG
+Natürlich auch über
+Paypal
+Impressum
+norden.social e.V.
+Böttcherstraße 1
+28195 Bremen
+Kontakt
+Natürlich kannst du auch mit uns in direkten Kontakt treten. Entweder per Mail über
+moin@norden.social
+, oder schau doch mal in unseren
+Matrix-Raum
+vorbei.
+
+## CONTACT: moin@norden.social
