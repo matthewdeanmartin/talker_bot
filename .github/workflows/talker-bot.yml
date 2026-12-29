@@ -28,6 +28,9 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
+      - name: Install the latest npm
+        shell: bash
+        run: bash "$GITHUB_WORKSPACE/.github/npm.sh"
       - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: false
