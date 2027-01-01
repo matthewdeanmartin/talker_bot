@@ -1,7 +1,8 @@
 import type { Fetch } from '../mastodon/client';
 import { mastodonRead, UpstreamError } from '../mastodon/client';
 import { object, visible } from '../mcp/format';
-import { STALE_SECONDS, objects } from './consent';
+import { STALE_SECONDS } from './consent';
+import { objects } from './profile';
 import { replyVisibility } from './compose';
 import type { Draft, Mention } from './drafts';
 import type { CurrentPolicy } from './state';

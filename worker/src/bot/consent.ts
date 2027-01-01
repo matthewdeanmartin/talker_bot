@@ -1,10 +1,10 @@
-import { array, object, visible } from '../mcp/format';
-
 /**
  * "Talks only when welcome." These gates run in ordinary code before any model
  * sees a message, and only code can open them. The model can close them: it
  * understands "no" in any words and any language, which a pattern never will.
  * So it may make the bot quieter, and never louder.
+ *
+ * The demo on the product site runs this file in a browser. Import nothing here.
  */
 export const REPLIES_PER_THREAD = 3;
 export const STALE_SECONDS = 3 * 86400;
@@ -46,18 +46,7 @@ export interface Situation {
   repliesInThread: number;
 }
 
-const NO_BOTS = /#no(?:bots?|ai|llms?)\b/i;
-/** Everything a profile says: name, bio and fields. */
-export const profileWords = (account: Record<string, unknown>) =>
-  [
-    account['display_name'],
-    account['note'],
-    ...array(account['fields']).flatMap((f) => [object(f)['name'], object(f)['value']]),
-  ]
-    .map((v) => visible(v, 2000, 20_000))
-    .join('\n');
-export const objects = (account: Record<string, unknown>) => NO_BOTS.test(profileWords(account));
-
+export const NO_BOTS = /#no(?:bots?|ai|llms?)\b/i;
 /**
  * Mastodon starts a reply with everyone tagged above it. A name further on was
  * typed on purpose: "Ann is right. @talker, do you agree?"
