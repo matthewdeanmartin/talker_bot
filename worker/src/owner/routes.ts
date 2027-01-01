@@ -33,8 +33,12 @@ interface OwnerEnv {
   Variables: { config: OwnerConfig; session: Session; token: string };
 }
 
-/** Read what is said to the bot, and post. No profile, follow, boost or DM-list access. */
+/**
+ * Read what is said to the bot, and post. No profile, follow, boost or DM-list
+ * access. `push` lets Mastodon ring when someone speaks. It gives no access.
+ */
 export const BOT_SCOPES = [
+  'push',
   'read:accounts',
   'read:notifications',
   'read:statuses',
@@ -318,13 +322,18 @@ export function ownerRoutes(deps: Deps): Hono<OwnerEnv> {
       verified_at: now,
       mention_cursor: old?.mention_cursor ?? null,
       backoff_until: 0,
+      origin: new URL(c.req.url).origin,
+      server_key: null,
+      bell_at: 0,
+      rung_at: 0,
+      listened_at: 0,
     };
     const policy = await currentPolicy(c.env.DB, await readSettings(c.env.DB), row, now);
     if (policy.blockers.includes('banned')) return refuse(409, 'server_bans_ai_bots');
     await c.env.DB.prepare(
       `INSERT OR REPLACE INTO bot (id,instance,account_id,username,handle,token_sealed,client_id,client_secret_sealed,
-         profile,live_rules,rules_at,verified_at,mention_cursor,backoff_until)
-       VALUES (1,?,?,?,?,?,?,?,?,?,?,?,?,0)`,
+         profile,live_rules,rules_at,verified_at,mention_cursor,backoff_until,origin)
+       VALUES (1,?,?,?,?,?,?,?,?,?,?,?,?,0,?)`,
     )
       .bind(
         row.instance,
@@ -339,6 +348,7 @@ export function ownerRoutes(deps: Deps): Hono<OwnerEnv> {
         now,
         now,
         row.mention_cursor,
+        row.origin,
       )
       .run();
     // A bot signed in with this handle earlier must not stay an administrator.
@@ -514,6 +524,14 @@ export function ownerRoutes(deps: Deps): Hono<OwnerEnv> {
   r.post('/people/mentions/:id/reopen', async (c) => {
     const row = await c.env.DB.prepare(
       "UPDATE mentions SET state='open' WHERE id=? AND state IN ('declined','error') AND gate IS NULL AND text<>'' RETURNING id",
+    )
+      .bind(c.req.param('id'))
+      .first();
+    return row ? c.body(null, 204) : fail(409, 'not_allowed_now');
+  });
+  r.post('/people/mentions/:id/dismiss', async (c) => {
+    const row = await c.env.DB.prepare(
+      "UPDATE mentions SET state='declined' WHERE id=? AND state IN ('open','error') RETURNING id",
     )
       .bind(c.req.param('id'))
       .first();

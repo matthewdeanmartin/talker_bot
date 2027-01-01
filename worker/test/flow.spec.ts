@@ -214,17 +214,34 @@ describe('publishing exactly once', () => {
     await w.approveAll();
   };
 
-  it('spaces posts and respects the daily cap', async () => {
+  it('answers people who are waiting without making them queue behind the timeline', async () => {
     await approved(3);
+    for (let i = 0; i < 2; i++)
+      await w.owner('POST', '/drafts', {
+        text: 'News ' + String(i),
+        request: 'timeline-' + String(i).repeat(6),
+      });
+    await w.approveAll();
     await run();
+    // People first, five minutes apart. The timeline keeps its own hourly pace.
+    expect(w.sent.map((s) => s.in_reply_to_id !== null)).toEqual([true]);
     await run();
-    expect(w.sent).toHaveLength(1);
-    w.now += 3599;
-    await run();
-    expect(w.sent).toHaveLength(1);
-    w.now += 1;
+    expect(w.sent.map((s) => s.in_reply_to_id !== null)).toEqual([true, false]);
+    w.now += 299;
     await run();
     expect(w.sent).toHaveLength(2);
+    w.now += 1;
+    await run();
+    w.now += 300;
+    await run();
+    expect(w.sent.filter((s) => s.in_reply_to_id !== null)).toHaveLength(3);
+    expect(w.sent).toHaveLength(4);
+    w.now += 2999;
+    await run();
+    expect(w.sent).toHaveLength(4);
+    w.now += 1;
+    await run();
+    expect(w.sent).toHaveLength(5);
   });
 
   it('claims once when two workers race', async () => {
@@ -420,12 +437,187 @@ describe('consent', () => {
     ]);
   });
 
-  it('warns the reviewer about side conversations', async () => {
+  describe('in other people’s conversations', () => {
+    const bob = { id: '8', acct: 'bob@else.example', note: '' };
+    const tagged = [{ id: '99' }];
+    const under = (text: string, above: object, from = '55') => {
+      w.contexts.set('1000', [{ id: '1', account: bob, ...above }]);
+      return w.says(text, { id: '1000', from, parent: { id: '1', author: '8' } });
+    };
+
+    it('comes when someone calls it in, and tells the reviewer whose place it is', async () => {
+      await w.ready();
+      under('what do you make of this?', { mentions: [] });
+      await run();
+      const [d] = await w.drafts();
+      expect(d?.flags).toMatchObject([
+        {
+          rule: 'side-conversation',
+          detail: expect.stringContaining('bob@else.example') as string,
+        },
+      ]);
+    });
+    it('stays out when it was only tagged along', async () => {
+      await w.ready();
+      under('I agree with you Bob', { mentions: tagged });
+      await run();
+      expect(await gates()).toEqual([{ gate: 'tagged_along', text: '' }]);
+      expect(w.modelCalls()).toEqual([]);
+    });
+    it('answers when a tagged-along message calls it by name', async () => {
+      await w.ready();
+      under('Bob is right. @talker, do you agree?', { mentions: tagged });
+      await run();
+      expect(await w.drafts()).toHaveLength(1);
+    });
+    it('stays out when it cannot tell', async () => {
+      await w.ready();
+      w.contexts.set('1000', []);
+      w.says('Hm', { id: '1000', parent: { id: '1', author: '8' } });
+      await run();
+      expect(await gates()).toMatchObject([{ gate: 'tagged_along' }]);
+    });
+    it.each([
+      { note: '<p>Painter. #nobot</p>' },
+      { fields: [{ name: 'Bots', value: '#NoAI' }] },
+      { display_name: 'Bob #nobots' },
+    ])('respects the host’s wishes, not only the guest’s', async (profile) => {
+      await w.ready();
+      under('@talker thoughts?', { mentions: [], account: { ...bob, ...profile } });
+      await run();
+      expect(await gates()).toEqual([{ gate: 'host_declined', text: '' }]);
+    });
+    it('leaves a conversation whose host opts out, before or after approval', async () => {
+      await w.ready();
+      under('thoughts?', { mentions: [] });
+      await run();
+      await w.approveAll();
+      await w.owner('POST', '/people/opt-outs', { acct: 'bob@else.example' });
+      await run();
+      expect(w.posts()).toEqual([]);
+      expect(await w.drafts('dropped')).toMatchObject([{ error: 'opted_out' }]);
+      w.contexts.set('1001', [{ id: '1', account: bob, mentions: [] }]);
+      w.says('and now?', { id: '1001', from: '56', parent: { id: '1', author: '8' } });
+      await run();
+      expect((await gates())[1]).toEqual({ gate: 'host_declined', text: '' });
+    });
+    it('follows someone adding to their own message only if that one was for it', async () => {
+      await w.ready();
+      w.says('First question', { id: '1000', from: '55' });
+      w.contexts.set('1001', [
+        { id: '1000', account: { id: '55', acct: 'ada' }, mentions: tagged },
+      ]);
+      w.says('and one more thing', { id: '1001', parent: { id: '1000', author: '55' } });
+      w.contexts.set('1003', [
+        { id: '1002', account: { id: '55', acct: 'ada' }, mentions: tagged },
+      ]);
+      w.says('never heard of', { id: '1003', parent: { id: '1002', author: '55' } });
+      await run();
+      expect((await gates()).map((g) => g['gate'])).toEqual([null, null, 'tagged_along']);
+    });
+  });
+
+  describe('a welcome that ends', () => {
+    it('hears no in any words, because the model does, and then leaves for good', async () => {
+      await w.ready();
+      w.says('Hi bot, how are you?');
+      await run();
+      await w.approveAll();
+      // No pattern would catch this one. The approved answer must not go out.
+      w.model = () => ({ action: 'unwelcome', text: '' });
+      w.says('Wer hat dich denn eingeladen? Ich rede nicht mit Maschinen.');
+      await run();
+      expect(w.posts()).toEqual([]);
+      expect(await w.drafts('dropped')).toMatchObject([{ error: 'opted_out' }]);
+      expect((await gates())[1]).toEqual({ gate: 'unwelcome', text: '' });
+      const people = await (
+        await w.owner('GET', '/people')
+      ).json<{ opt_outs: { acct: string; source: string }[] }>();
+      expect(people.opt_outs).toMatchObject([{ acct: 'ada@elsewhere.example', source: 'sensed' }]);
+    });
+    it('says nothing while something newer from them is unread', async () => {
+      await w.ready();
+      w.says('Hi bot, how are you?');
+      await run();
+      await w.approveAll();
+      w.model = () => new Response('', { status: 503 });
+      const id = w.says('Hmm');
+      await run();
+      w.now += 600;
+      await run();
+      expect(w.posts()).toEqual([]);
+      expect((await w.owner('POST', `/people/mentions/${id}/dismiss`)).status).toBe(204);
+      expect((await w.owner('POST', `/people/mentions/${id}/dismiss`)).status).toBe(409);
+      await run();
+      expect(w.sent).toHaveLength(1);
+    });
+    const late = async (change: (id: string) => void) => {
+      await w.ready();
+      const id = w.says('What is a heat pump?');
+      await run();
+      await w.approveAll();
+      change(id);
+      await run();
+      expect(w.posts()).toEqual([]);
+      return (await w.drafts('dropped'))[0]?.error;
+    };
+    it('does not answer a deleted message, or someone who blocked it', async () => {
+      expect(await late((id) => w.gone.add(id))).toBe('gone');
+      expect(await gates()).toEqual([{ gate: 'gone', text: '' }]);
+    });
+    it('does not answer someone who has since said no bots', async () => {
+      expect(
+        await late((id) => {
+          w.edits(id, { account: { id: '55', acct: 'ada@elsewhere.example', note: '#nobot' } });
+        }),
+      ).toBe('nobot');
+    });
+    it('does not answer a stale message, however late the approval came', async () => {
+      expect(await late(() => (w.now += 3 * 86400 + 1))).toBe('stale');
+    });
+    it('reads an edited message again instead of answering the old one', async () => {
+      expect(
+        await late((id) => {
+          w.edits(id, { content: '<p>@talker Never mind heat pumps, what about wells?</p>' });
+        }),
+      ).toBe('changed');
+      await run();
+      expect(w.modelCalls().at(-1)?.body).toContain('what about wells');
+      expect(await w.drafts()).toHaveLength(1);
+    });
+    it('treats an edit to stop as stop', async () => {
+      expect(
+        await late((id) => {
+          w.edits(id, { content: '<p>@talker stop</p>' });
+        }),
+      ).toBe('changed');
+      w.says('hello?');
+      await run();
+      expect((await gates())[1]).toMatchObject({ gate: 'opted_out' });
+    });
+    it('stays silent when it cannot check, and tries again later', async () => {
+      await w.ready();
+      w.says('What is a heat pump?');
+      await run();
+      await w.approveAll();
+      w.lookup = 500;
+      await run();
+      expect(w.posts()).toEqual([]);
+      expect((await audits()).map((a) => a.action)).toContain('tick.publish');
+      w.lookup = 0;
+      await run();
+      expect(w.sent).toHaveLength(1);
+    });
+  });
+
+  it('keeps the log and names for 90 days', async () => {
     await w.ready();
-    w.contexts.set('1000', [{ id: '1' }]);
-    w.says('I agree with you Bob', { parent: { id: '1', author: '8' } });
+    w.says('Beep', { bot: true });
     await run();
-    expect((await w.drafts())[0]?.flags.map((f) => f.rule)).toContain('side-conversation');
+    w.now += 91 * 86400;
+    await run();
+    expect(await gates()).toEqual([]);
+    expect((await audits()).every((a) => a.action !== 'bot.connect')).toBe(true);
   });
 
   it('answers a private message privately, and only when that is switched on', async () => {

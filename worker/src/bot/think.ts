@@ -21,7 +21,8 @@ const RULES = `You write short messages for a Mastodon bot that openly says it i
 A human reads every message before it is published.
 
 Rules:
-- Return JSON matching the schema. Use action "decline" when silence is kinder or more useful.
+- Return JSON matching the schema. Use action "decline" when no answer is needed, or silence is kinder or more useful.
+- Use action "unwelcome" when the person doesn't want this bot around. They may say so in any language and any tone: asking it to stop or go away, saying they don't talk to bots or AI, asking who invited it, or being annoyed that it is there. The bot then leaves them alone for good. Criticism of an answer, or a hard question, is not that. If you can't tell whether to write or to leave, leave.
 - At most 300 characters. Plain text. No links, @mentions, hashtags or signature: the program adds those.
 - Never claim human experiences, a body, a home or a family.
 - Use only facts and numbers found in the source. If you don't know, say so.
@@ -52,7 +53,7 @@ export function promptFor(task: Task) {
 }
 
 const thought = z.object({
-  action: z.enum(['write', 'decline']),
+  action: z.enum(['write', 'decline', 'unwelcome']),
   text: z.string().max(2000),
 });
 const concerns = z.object({
@@ -104,13 +105,14 @@ async function ask(
   }
 }
 
-/** The text to queue, or null when the model would rather stay quiet. */
+/** The text to queue, null to stay quiet, or UNWELCOME to leave for good. */
+export const UNWELCOME = Symbol('unwelcome');
 export async function think(
   fetchFn: Fetch,
   key: string,
   model: string,
   task: Task,
-): Promise<string | null> {
+): Promise<string | null | typeof UNWELCOME> {
   const parsed = thought.safeParse(
     await ask(
       fetchFn,
@@ -119,12 +121,13 @@ export async function think(
       promptFor(task),
       'message',
       objectSchema({
-        action: { type: 'string', enum: ['write', 'decline'] },
+        action: { type: 'string', enum: ['write', 'decline', 'unwelcome'] },
         text: { type: 'string' },
       }),
     ),
   );
   if (!parsed.success) throw new ThinkError('model_bad_answer');
+  if (parsed.data.action === 'unwelcome') return UNWELCOME;
   return parsed.data.action === 'decline' ? null : clean(parsed.data.text);
 }
 

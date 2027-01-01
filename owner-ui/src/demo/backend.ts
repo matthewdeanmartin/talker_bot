@@ -75,7 +75,7 @@ export class DemoBackend {
   readonly timeline = signal<Line[]>([]);
   private skipped = 0;
   private ids = 0;
-  private lastSent = 0;
+  private readonly lastSent: Partial<Record<Draft['kind'], number>> = {};
   private server: string | null = 'ohai.social';
   private settings: Settings = {
     paused: 0,
@@ -164,13 +164,17 @@ export class DemoBackend {
           this.note('A draft is waiting for you in the console.');
         }
       }
-    const next = this.drafts.find((d) => d.status === 'approved');
+    // People who asked come before the timeline, and have their own pace.
+    const approved = this.drafts.filter((d) => d.status === 'approved');
+    const next = approved.find((d) => d.kind === 'reply') ?? approved[0];
     if (!next || this.heldBy().length > 0) return;
-    if (this.now() - this.lastSent < 3600 / (this.policy()?.perHour ?? 1)) {
-      this.note('Approved. It goes out when the hourly limit allows.');
+    const policy = this.policy();
+    const perHour = (next.kind === 'reply' ? policy?.replies.perHour : policy?.perHour) ?? 1;
+    if (this.now() - (this.lastSent[next.kind] ?? 0) < 3600 / perHour) {
+      this.note('Approved. It goes out as soon as the pace allows.');
       return;
     }
-    this.lastSent = this.now();
+    this.lastSent[next.kind] = this.now();
     next.status = 'published';
     this.show({ who: 'talker_bot', text: next.body, kind: 'bot' });
     this.record('system', 'draft.publish', 'published', next.id);
@@ -180,7 +184,7 @@ export class DemoBackend {
 
   handle(method: string, path: string, body: Record<string, unknown> | null): unknown {
     const [route = '', query = ''] = path.replace(/^.*\/owner\//, '').split('?');
-    const [area, id = '', action = ''] = route.split('/').map(decodeURIComponent);
+    const [area, id = '', action = '', verb = ''] = route.split('/').map(decodeURIComponent);
     const text = (key: string) => {
       const value = body?.[key];
       return typeof value === 'string' ? value : '';
@@ -218,7 +222,9 @@ export class DemoBackend {
         return structuredClone(this.people);
       case 'POST people':
         if (id === 'opt-outs') this.optOut(text('acct').replace(/^@/, '').toLowerCase(), 'owner');
-        else for (const m of this.people.mentions) if (m.id === action) m.state = 'open';
+        else
+          for (const m of this.people.mentions)
+            if (m.id === action) m.state = verb === 'dismiss' ? 'declined' : 'open';
         break;
       case 'DELETE people':
         this.people.opt_outs = this.people.opt_outs.filter((o) => o.acct !== action);

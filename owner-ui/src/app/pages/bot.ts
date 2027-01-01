@@ -91,7 +91,7 @@ import { Toggle } from '../ui/toggle';
         <app-toggle
           key="unwritten"
           label="Follow unwritten rules"
-          help="Where a server’s rules are empty, stock or silent on AI bots: unlisted posts, at most 1 an hour and 24 a day."
+          help="Where a server’s rules are empty, stock or silent on AI bots: unlisted posts, at most 1 an hour and 24 a day on its timeline."
           [on]="!!s.settings.unwritten_rules"
           (flip)="set({ unwritten_rules: $event })"
         />
@@ -102,7 +102,8 @@ import { Toggle } from '../ui/toggle';
         @if (s.policy; as p) {
           <p>
             In force on {{ s.bot?.instance }}: {{ p.visibility }} posts, up to {{ p.perHour }} an
-            hour and {{ p.perDay }} a day. Rules reviewed {{ p.checked ?? 'never' }}, last compared
+            hour and {{ p.perDay }} a day. Answers go up to {{ p.replies.perHour }} an hour and
+            {{ p.replies.perDay }} a day. Rules reviewed {{ p.checked ?? 'never' }}, last compared
             {{ (s.bot?.rules_at ?? 0) * 1000 | date: 'mediumDate' }}.
           </p>
           @for (w of p.warnings; track w) {

@@ -3,18 +3,20 @@ import { UpstreamError } from '../mastodon/client';
 import { Refusal } from '../mcp/format';
 import { OWNER_ID } from '../owner/config';
 import type { Mention, Story } from './drafts';
-import { createDraft } from './drafts';
+import { hangBell, hasBell, LISTEN_ANYWAY } from './bell';
+import { createDraft, notWelcome } from './drafts';
 import { pollFeeds } from './feeds';
 import { listen, recheck } from './listen';
 import { publishNext } from './publish';
 import type { Deps, Settings } from './state';
 import { readBot, readSettings, take } from './state';
 import type { Task } from './think';
-import { ThinkError, secondLook, think } from './think';
+import { ThinkError, UNWELCOME, secondLook, think } from './think';
 
 const DRAFTS_PER_TICK = 3;
 const LEASE_SECONDS = 600;
 const KEEP_TEXT_SECONDS = 30 * 86400;
+const KEEP_LOG_SECONDS = 90 * 86400;
 
 const codeOf = (err: unknown) =>
   err instanceof UpstreamError
@@ -46,13 +48,30 @@ export async function tick(env: Env, deps: Deps): Promise<void> {
   if (bot === null) return;
   const settings = await readSettings(db);
   await step('recheck', () => recheck(env, deps, bot));
+  await step('push', () => hangBell(env, deps, bot));
   // Listening goes on while paused: that is how the bot hears "stop".
-  const heard = await step('listen', () => listen(env, deps, settings, bot));
+  const heard =
+    (await shouldListen(db, deps.now())) &&
+    (await step('listen', () => listen(env, deps, settings, bot)));
   if (settings.paused) return;
   await step('feeds', () => pollFeeds(env, deps, settings));
   if (settings.builtin) await step('draft', () => draftSome(env, deps));
   // Never speak without having checked whether someone asked the bot to stop.
   if (heard) await step('publish', () => publishNext(env, deps));
+}
+
+/**
+ * With a doorbell there is no need to keep asking. Listen when it rang, before
+ * anything is said, and once an hour in case a ring was lost.
+ */
+async function shouldListen(db: D1Database, now: number): Promise<boolean> {
+  const bot = await readBot(db);
+  if (bot === null) return false;
+  if (!hasBell(bot, now) || bot.rung_at > bot.listened_at) return true;
+  if (bot.listened_at <= now - LISTEN_ANYWAY) return true;
+  return (
+    (await db.prepare("SELECT 1 FROM drafts WHERE status='approved' LIMIT 1").first()) !== null
+  );
 }
 
 type Source = { kind: 'reply'; row: Mention } | { kind: 'post'; row: Story };
@@ -132,7 +151,12 @@ export async function draftSome(env: Env, deps: Deps): Promise<number> {
     };
     try {
       const text = await think(deps.fetch, env.OPENROUTER_API_KEY, settings.model, task);
-      if (text === null) {
+      if (text === UNWELCOME && item.kind === 'reply') {
+        const bot = await readBot(db);
+        if (bot) await notWelcome(db, deps.now(), item.row, bot.instance);
+        continue;
+      }
+      if (text === null || text === UNWELCOME) {
         await settle('declined');
         continue;
       }
@@ -164,11 +188,18 @@ export async function draftSome(env: Env, deps: Deps): Promise<number> {
   return made;
 }
 
-/** Other people's words are kept for 30 days, then dropped. */
+/** Other people's words are kept for 30 days, and who they were for 90. */
 async function tidy(db: D1Database, now: number): Promise<void> {
   await db.batch([
     db.prepare('DELETE FROM usage WHERE expires_at<?').bind(now),
     db.prepare('DELETE FROM mcp_grants WHERE expires_at<?').bind(now),
+    db.prepare('DELETE FROM owner_sessions WHERE expires_at<?').bind(now),
+    db.prepare('DELETE FROM audit_log WHERE at<?').bind(now - KEEP_LOG_SECONDS),
+    db
+      .prepare(
+        'DELETE FROM mentions WHERE at<? AND id NOT IN (SELECT mention FROM drafts WHERE mention IS NOT NULL)',
+      )
+      .bind(now - KEEP_LOG_SECONDS),
     db
       .prepare(
         "UPDATE mentions SET text='',bot_said='',state=CASE WHEN state='drafted' THEN state ELSE 'gated' END WHERE at<? AND text<>''",

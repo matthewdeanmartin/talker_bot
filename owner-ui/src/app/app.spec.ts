@@ -122,7 +122,7 @@ describe('bot account', () => {
     await page.click('Connect');
     const url = new URL(server.browser.navigations[0] ?? '');
     expect(url.searchParams.get('scope')).toBe(
-      'read:accounts read:notifications read:statuses write:statuses',
+      'push read:accounts read:notifications read:statuses write:statuses',
     );
     expect(url.searchParams.get('code_challenge_method')).toBe('S256');
   });
@@ -245,21 +245,29 @@ describe('voice, people, agent and log', () => {
       at: 1,
     });
     server.routes.set('GET /owner/people', {
-      mentions: [m('1', 'nobot', 'gated', ''), m('2', null, 'declined', 'Hi')],
+      mentions: [
+        m('1', 'nobot', 'gated', ''),
+        m('2', null, 'declined', 'Hi'),
+        m('3', null, 'open', 'Hm'),
+      ],
       opt_outs: [
         { acct: 'a@b.example', source: 'asked', at: 1 },
         { acct: 'c@d.example', source: 'owner', at: 1 },
+        { acct: 'e@f.example', source: 'sensed', at: 1 },
       ],
     });
     server.start();
     const page = await open(PeoplePage);
     expect(page.text()).toContain('Bio says no bots');
+    expect(page.text()).toContain('as far as it could tell');
     await page.click('Draft again');
+    await page.click('No answer needed');
     await page.click('Remove a@b.example');
     page.type('acct', 'x@y.example');
     await page.click('Leave them alone');
     expect(server.bodies('POST /owner/people/opt-outs')).toEqual([{ acct: 'x@y.example' }]);
     expect(server.bodies('POST /owner/people/mentions/2/reopen')).toHaveLength(1);
+    expect(server.bodies('POST /owner/people/mentions/3/dismiss')).toHaveLength(1);
     expect(server.bodies('DELETE /owner/people/opt-outs/a%40b.example')).toHaveLength(1);
   });
   it('authorizes a dedicated agent only on request', async () => {

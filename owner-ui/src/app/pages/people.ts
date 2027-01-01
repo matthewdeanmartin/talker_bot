@@ -21,7 +21,7 @@ import { Page } from '../ui/page';
         <ul>
           @for (o of p.opt_outs; track o.acct) {
             <li>
-              {{ o.acct }} · {{ o.source === 'asked' ? 'asked the bot to stop' : 'added by you' }}
+              {{ o.acct }} · {{ sources[o.source] ?? o.source }}
               <button
                 class="usa-button usa-button--unstyled"
                 type="button"
@@ -70,6 +70,15 @@ import { Page } from '../ui/page';
                       Draft again
                     </button>
                   }
+                  @if (!m.gate && (m.state === 'open' || m.state === 'error')) {
+                    <button
+                      class="usa-button usa-button--unstyled"
+                      type="button"
+                      (click)="dismiss(m.id)"
+                    >
+                      No answer needed
+                    </button>
+                  }
                 </td>
               </tr>
             }
@@ -82,6 +91,11 @@ import { Page } from '../ui/page';
 export class PeoplePage extends Page implements OnInit {
   protected readonly people = signal<People | null>(null);
   protected readonly say = say;
+  protected readonly sources: Record<string, string> = {
+    asked: 'asked the bot to stop',
+    sensed: 'didn’t want the bot there, as far as it could tell',
+    owner: 'added by you',
+  };
   ngOnInit(): void {
     void this.run();
   }
@@ -93,6 +107,9 @@ export class PeoplePage extends Page implements OnInit {
   }
   remove(acct: string) {
     return this.run(() => this.api.removeOptOut(acct));
+  }
+  dismiss(id: string) {
+    return this.run(() => this.api.dismiss(id));
   }
   reopen(id: string) {
     return this.run(() => this.api.reopen(id));

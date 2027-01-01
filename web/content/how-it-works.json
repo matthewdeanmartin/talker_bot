@@ -12,7 +12,7 @@
     ],
     [
       "Rules first, model second",
-      "Every five minutes the Worker reads new messages to the bot. Ordinary code checks whether the bot may answer: was it spoken to, did the person opt out, are they a bot, have they had enough answers. Only then does a model see the text."
+      "Mastodon tells the Worker when someone speaks to the bot. Ordinary code checks whether it may answer: was it really spoken to, whose conversation is it, did anyone there opt out, have they had enough answers. Only then does a model see the text. The model can still say that the bot isn’t welcome. It can’t say the opposite."
     ],
     [
       "What the model sees",
@@ -20,7 +20,7 @@
     ],
     [
       "What an approval covers",
-      "The exact text, who can see it, who it answers and the rules in force. If any of that changes before it goes out, the draft comes back to you."
+      "The exact text, who can see it, who it answers and the rules in force. If any of that changes before it goes out, the draft comes back to you. Right before sending, the bot looks at the message again. If it was deleted or edited, or is days old, the answer is dropped."
     ],
     [
       "What happens when things break",
@@ -31,5 +31,8 @@
       "A model can write something false or unkind, and a tired human can approve it. The bot’s profile names you on purpose, so people know who to complain to."
     ]
   ],
-  "links": [["Architecture and threat model", "@docs/talker_bot.md"]]
+  "links": [
+    ["The laws of talker_bot", "@LAWS.md"],
+    ["Architecture and threat model", "@docs/talker_bot.md"]
+  ]
 }

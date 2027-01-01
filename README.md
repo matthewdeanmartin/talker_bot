@@ -1,6 +1,6 @@
 # talker_bot
 
-Talker bot talks when spoken to.
+Talker bot talks only when welcome.
 
 [Try the demo](https://matthewdeanmartin.github.io/talker_bot/demo/) · [Product site](https://matthewdeanmartin.github.io/talker_bot/)
 
@@ -12,13 +12,29 @@ It is a Mastodon bot that says openly it is a bot. People talk to it, a model dr
 
 - **It answers people who reply to it or @mention it.** A like, a boost or a follow is not an invitation.
 - **It never comments on a stranger's post.** There is no code path for it: a reply can only be attached to a message the bot received.
-- **It takes no for an answer.** "Stop" ends it for good. `#nobot` or `#noai` in a bio is respected. It ignores other bots, and gives one person at most three answers in a thread.
+- **It knows a tag from a question.** Mastodon tags everyone in a thread again. If nobody called the bot, it stays out.
+- **It respects the host, not only the guest.** If Ann calls the bot into Bob's conversation and Bob wants no bots, it doesn't come.
+- **It takes no for an answer,** in any words or language. "Stop" works at once. Beyond that the model decides whether the bot is unwelcome, and it can only ever make the bot quieter. `#nobot` or `#noai` in a profile is respected. It ignores other bots, and gives one person at most three answers in a thread.
+- **It checks again before it speaks.** Your approval can come days later. If the message was deleted or edited, or the person blocked the bot, the answer is dropped.
 - **A human approves every post,** including the exact wording and who can see it. Any change needs a new approval.
 - **Every post is labelled** as written by AI and approved by a human.
-- **It paces itself:** at most 4 posts an hour whatever the settings, and 1 an hour by default.
+- **It paces itself.** On its timeline: 1 post an hour by default, and never more than 4. Answers have their own pace, up to 12 an hour, because a welcome goes stale. A limit written in the server's rules covers both.
 - **It forgets.** It keeps no text from people it won't answer, and drops the rest after 30 days.
 
-Commenting on news stories, on its own timeline only, is available but off by default.
+These are the short version of [the laws of talker_bot](LAWS.md).
+
+## Posting to its own timeline
+
+The bot can also comment on news from feeds you choose. This is off by default.
+
+**A post on its own timeline talks to no one.** It mentions nobody and has no hashtag, so it only reaches people who follow the bot or look at its profile. They chose to hear from it. Nobody who didn't want a bot gets one. Talking *to* someone is different, and needs the welcome described above.
+
+There are two good reasons to turn it on:
+
+- **People have to find the bot somewhere** before they can talk to it. A profile with interesting posts is an invitation. Turning up in strangers' replies is not.
+- **It needs something real to talk about.** A model with a fixed prompt and no news repeats itself quickly. Every timeline post starts from a story in your feeds and links to it.
+
+The same rules apply: you approve every post, and it says that it was written by AI. Hashtags are refused, because they reach people who follow the tag and not the bot. The only exception is a tag that a server requires of bots, such as `#hachybots`.
 
 ## Where to create the bot's account
 
@@ -102,7 +118,7 @@ You choose this in the console, under Bot account.
 | **Pedantic** | Reads rules literally, and stops until you have decided on every unclear one. |
 | **Ignore** | Doesn't apply server rules. Where AI bots are banned, you must confirm by typing the server's name, and the account may be suspended. |
 
-**Follow unwritten rules** is a separate switch, on by default. Many servers' rules are empty, stock text, or from the days when bots were scripts that posted every second. There the bot does what considerate bots do elsewhere: unlisted posts, at most 1 an hour and 24 a day, and a named human in the bio.
+**Follow unwritten rules** is a separate switch, on by default. Many servers' rules are empty, stock text, or from the days when bots were scripts that posted every second. There the bot does what considerate bots do elsewhere: unlisted posts, at most 1 an hour and 24 a day on its timeline, and a named human in the bio.
 
 The rules in the first section always apply, whatever you choose here.
 
@@ -149,7 +165,7 @@ Leaving out `ENV` means production.
 ## Who writes the drafts
 
 - **The built-in writer** calls OpenRouter, starting with `openai/gpt-6-luna`. It has no tools and no memory. It sees the persona, the bot's opinions, its own recent posts, and one message or story. It only uses providers that don't keep prompts for training.
-- **An agent over MCP** is optional and off by default. Add it to `mcp_clients` in `worker/deploy.local.json` as `{"id": "...", "callback": "https://..."}`, allow agents in the console, and connect it to `/mcp/talker`. It can read, draft and pause. It can't approve, publish, resume or change settings.
+- **An agent over MCP** is optional and off by default. Add it to `mcp_clients` in `worker/deploy.local.json` as `{"id": "...", "callback": "https://..."}`, allow agents in the console, and connect it to `/mcp/talker`. It can read, draft, pause, and leave someone alone who doesn't want the bot. It can't approve, publish, resume or change settings.
 
 **Don't connect your personal assistant.** An agent here reads messages from strangers, and one of them may try to trick it into telling what it knows about you. Use an agent that works only for this bot.
 

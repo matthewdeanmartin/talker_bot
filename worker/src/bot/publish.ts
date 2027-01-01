@@ -4,9 +4,19 @@ import { parseInstance } from '../mastodon/instance';
 import { array, object, Refusal, visible } from '../mcp/format';
 import { OWNER_ID } from '../owner/config';
 import type { Draft } from './drafts';
-import { closeSource, context, getDraft, stillCurrent } from './drafts';
-import type { BotRow, Deps } from './state';
+import {
+  closeSource,
+  context,
+  getDraft,
+  getMention,
+  optOut,
+  fullHandle,
+  stillCurrent,
+} from './drafts';
+import { isStop } from './consent';
+import type { BotRow, CurrentPolicy, Deps } from './state';
 import { openToken, politeFetch, publishBlockers } from './state';
+import { stillWelcome } from './welcome';
 
 const STUCK_SECONDS = 300;
 
@@ -44,6 +54,26 @@ const baseOf = (bot: BotRow) => {
 const linkOf = (value: unknown) =>
   typeof value === 'string' && /^https?:\/\//.test(value) ? value : undefined;
 
+// Anything that may be public counts, including uncertain rows.
+const SENT = "s.status IN ('publishing','published','uncertain','withdrawn') AND s.claimed_at";
+/**
+ * Whether draft `d` may go out now. Answers and timeline posts have their own
+ * pace, unless the server wrote a limit for everything. Binds ?1 to ?6.
+ */
+const DUE = `NOT EXISTS (SELECT 1 FROM drafts s WHERE (?2 OR s.kind=d.kind)
+    AND ${SENT}>?1-CASE d.kind WHEN 'reply' THEN ?3 ELSE ?4 END)
+  AND (SELECT count(*) FROM drafts s WHERE (?2 OR s.kind=d.kind) AND ${SENT}>?1-86400)
+    <CASE d.kind WHEN 'reply' THEN ?5 ELSE ?6 END`;
+const pace = (now: number, p: CurrentPolicy) =>
+  [
+    now,
+    Number(p.shared),
+    Math.ceil(3600 / p.replies.perHour),
+    Math.ceil(3600 / p.perHour),
+    p.replies.perDay,
+    p.perDay,
+  ] as const;
+
 /** Publishes at most one approved draft. Returns its ID when something was sent. */
 export async function publishNext(env: Env, deps: Deps): Promise<string | null> {
   const db = env.DB;
@@ -60,32 +90,32 @@ export async function publishNext(env: Env, deps: Deps): Promise<string | null> 
   const { settings, bot, policy } = await context(db, now);
   if (publishBlockers(env, settings, bot, policy, now).length > 0) return null;
 
+  // People who asked come before the timeline. Nobody is answered while
+  // something newer they said is still unread: it may be "no thanks".
   const next = await db
-    .prepare("SELECT * FROM drafts WHERE status='approved' ORDER BY approved_at, id LIMIT 1")
+    .prepare(
+      `SELECT * FROM drafts d WHERE status='approved' AND ${DUE}
+         AND NOT EXISTS (SELECT 1 FROM mentions m JOIN mentions n ON n.author_id=m.author_id
+           WHERE m.id=d.mention AND n.rowid>m.rowid AND n.state IN ('open','drafting','error'))
+       ORDER BY kind='post', approved_at, id LIMIT 1`,
+    )
+    .bind(...pace(now, policy))
     .first<Draft>();
   if (next === null || !(await stillCurrent(db, now, next, policy))) return null;
+  if (next.mention !== null && !(await welcomeBack(env, deps, next, bot, policy))) return null;
 
-  // Pacing, pause and opt-outs are all checked in the statement that claims the
-  // row. Anything that may be public counts, including uncertain rows.
-  const sent = "status IN ('publishing','published','uncertain','withdrawn') AND claimed_at";
+  // Pacing, pause and the live switch are checked again in the statement that
+  // claims the row.
   const claimed = await db
     .prepare(
-      `UPDATE drafts SET status='publishing',claimed_at=?1,updated_at=?1
-       WHERE id=?2 AND status='approved' AND digest=?3 AND approved_digest=?3
+      `UPDATE drafts AS d SET status='publishing',claimed_at=?1,updated_at=?1
+       WHERE id=?7 AND status='approved' AND digest=?8 AND approved_digest=?8
          AND NOT EXISTS (SELECT 1 FROM drafts WHERE status='publishing')
-         AND NOT EXISTS (SELECT 1 FROM drafts WHERE ${sent}>?4)
-         AND (SELECT count(*) FROM drafts WHERE ${sent}>?5)<?6
+         AND ${DUE}
          AND EXISTS (SELECT 1 FROM settings WHERE paused=0 AND live=1)
        RETURNING *`,
     )
-    .bind(
-      now,
-      next.id,
-      next.digest,
-      now - Math.ceil(3600 / policy.perHour),
-      now - 86400,
-      policy.perDay,
-    )
+    .bind(...pace(now, policy), next.id, next.digest)
     .first<Draft>();
   if (claimed === null) return null;
 
@@ -133,6 +163,59 @@ export async function publishNext(env: Env, deps: Deps): Promise<string | null> 
     await finish(db, now, claimed.id, refused ? 'failed' : 'uncertain', { error: err.code });
     return refused ? null : claimed.id;
   }
+}
+
+/** Drops an answer that is no longer welcome. An edited message is read afresh. */
+async function welcomeBack(
+  env: Env,
+  deps: Deps,
+  d: Draft,
+  bot: BotRow,
+  policy: CurrentPolicy,
+): Promise<boolean> {
+  const db = env.DB;
+  const now = deps.now();
+  const m = await getMention(db, d.mention ?? '');
+  if (m === null) return false;
+  let token: string;
+  try {
+    token = await openToken(env, bot);
+  } catch {
+    // Nothing can be sent either. Going on files the draft as not sent.
+    return true;
+  }
+  let found;
+  try {
+    found = await stillWelcome(politeFetch(db, deps), baseOf(bot), token, now, policy, d, m);
+  } catch (err) {
+    // No check, no answer. The draft stays approved for a later try.
+    if (err instanceof UpstreamError && err.code === 'rate_limited') return false;
+    throw err;
+  }
+  if (found === null) return true;
+  const { reason, text } = found;
+  const again = reason === 'changed' && text !== '' && !isStop(text);
+  await db.batch([
+    db
+      .prepare(
+        "UPDATE drafts SET status='withdrawn',error=?,updated_at=? WHERE id=? AND status='approved'",
+      )
+      .bind(reason, now, d.id),
+    db
+      .prepare('UPDATE mentions SET state=?,gate=?,text=? WHERE id=?')
+      .bind(again ? 'open' : 'gated', again ? null : reason, again ? text : '', m.id),
+  ]);
+  if (reason === 'changed' && isStop(text))
+    await optOut(db, now, fullHandle(m.acct, bot.instance), bot.instance, 'asked');
+  await audit(db, now, {
+    owner: OWNER_ID,
+    actor: 'system',
+    action: 'draft.withdrawn',
+    target: d.id,
+    outcome: 'ok',
+    detail: reason,
+  });
+  return false;
 }
 
 const squash = (s: string) => s.replace(/\s+/g, '');

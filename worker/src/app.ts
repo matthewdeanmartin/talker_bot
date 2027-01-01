@@ -1,5 +1,6 @@
 import { Hono } from 'hono';
 import { secureHeaders } from 'hono/secure-headers';
+import { bellRoutes } from './bot/bell';
 import type { Deps } from './bot/state';
 import { readSchemaVersion } from './health';
 import { oauthRoutes } from './mcp/oauth';
@@ -25,6 +26,7 @@ export function createApp(overrides: Partial<Deps> = {}): Hono<{ Bindings: Env }
       : c.json({ status: 'ok', ...body });
   });
   app.route('/owner', ownerRoutes(deps));
+  app.route('/', bellRoutes(deps));
   app.route('/', oauthRoutes(deps));
   app.route('/', mcpRoutes(deps));
   // Fixed error shapes: never a path, a message or upstream text.

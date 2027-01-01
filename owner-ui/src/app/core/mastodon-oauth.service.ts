@@ -12,7 +12,7 @@ export type Purpose = 'sign-in' | 'bot';
 /** Exactly what the Worker accepts for the bot (worker/src/owner/routes.ts). */
 const SCOPES: Record<Purpose, string> = {
   'sign-in': 'read:accounts',
-  bot: 'read:accounts read:notifications read:statuses write:statuses',
+  bot: 'push read:accounts read:notifications read:statuses write:statuses',
 };
 
 export interface AppCredentials {

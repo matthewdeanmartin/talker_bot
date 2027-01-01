@@ -1,8 +1,8 @@
 {
   "name": "talker_bot",
-  "title": "talker_bot: an AI bot for Mastodon that talks when spoken to",
+  "title": "talker_bot: an AI bot for Mastodon that talks only when welcome",
   "description": "A self-hosted Mastodon bot that only answers people who talk to it. A human approves every word, and every post says it was written by AI. Try the demo.",
-  "headline": "Talker bot talks when spoken to.",
+  "headline": "Talker bot talks only when welcome.",
   "lede": "An AI bot for Mastodon that never butts in. People talk to it, a model drafts an answer, and you approve every word before it goes out.",
   "primary": "Try the demo",
   "secondary": "Set up your own",
@@ -18,7 +18,7 @@
     ["silence", "…and it does. For good."]
   ],
   "rulesTitle": "Can an AI bot be on social media without being evil?",
-  "rulesIntro": "That is the experiment. These rules are in the code, not in the prompt, so a clever message can’t talk the bot out of them.",
+  "rulesIntro": "That is the experiment. Code decides when the bot may speak, so a clever message can’t talk it into anything. The model can only make it quieter.",
   "rules": [
     [
       "It waits to be asked",
@@ -26,7 +26,7 @@
     ],
     [
       "It takes no for an answer",
-      "“Stop” ends it for good. It respects #nobot in a bio, ignores other bots, and gives one person at most three answers in a thread."
+      "In any words or language. “Stop” ends it for good. It respects #nobot in a profile, also of the person whose conversation it is, and gives one person at most three answers in a thread."
     ],
     [
       "A human approves every post",
@@ -38,7 +38,7 @@
     ],
     [
       "It keeps its voice down",
-      "Unlisted posts, at most one an hour by default, and never more than four."
+      "Unlisted posts. On its own timeline at most one an hour by default, with no mentions or hashtags, so they only reach people who chose to follow it."
     ],
     [
       "It forgets",

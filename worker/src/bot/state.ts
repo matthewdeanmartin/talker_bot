@@ -48,6 +48,12 @@ export interface BotRow {
   verified_at: number;
   mention_cursor: string | null;
   backoff_until: number;
+  /** This Worker's own address, where Mastodon can ring. */
+  origin: string;
+  server_key: string | null;
+  bell_at: number;
+  rung_at: number;
+  listened_at: number;
 }
 export const readBot = (db: D1Database) =>
   db.prepare('SELECT * FROM bot WHERE id=1').first<BotRow>();
@@ -115,9 +121,10 @@ export async function currentPolicy(
     profile,
     humanPosts: human ?? 0,
   });
-  const { visibility, perHour, perDay, tag, questions } = policy;
+  // What an approval covers. Pacing only changes when it goes out.
+  const { visibility, tag, questions } = policy;
   const version = await sha256Hex(
-    JSON.stringify([settings.server_policy, visibility, perHour, perDay, tag, questions]),
+    JSON.stringify([settings.server_policy, visibility, tag, questions]),
   );
   return { ...policy, version: version.slice(0, 16) };
 }

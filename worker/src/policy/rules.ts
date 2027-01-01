@@ -26,8 +26,13 @@ export interface ServerEntry {
 }
 export const SERVERS = data as unknown as Record<string, ServerEntry>;
 
-/** Our own ceiling. No setting raises it. */
+/** Our own ceiling for posts on the bot's timeline. No setting raises it. */
 export const HOUR_CEILING = 4;
+/**
+ * Answers go to people who asked, so they don't wait behind the timeline. A
+ * welcome goes stale. Still slow enough for one human to mean every approval.
+ */
+export const REPLIES = { perHour: 12, perDay: 60 } as const;
 /** Middle-of-the-pack rules for servers that never wrote any about AI bots. */
 export const UNWRITTEN = { visibility: 'unlisted', perHour: 1, perDay: 24 } as const;
 
@@ -54,6 +59,9 @@ export interface Policy {
   visibility: 'public' | 'unlisted';
   perHour: number;
   perDay: number;
+  replies: { perHour: number; perDay: number };
+  /** The server wrote a limit, which covers everything the bot sends. */
+  shared: boolean;
   tag: string;
   blockers: string[];
   warnings: string[];
@@ -141,18 +149,23 @@ export function evaluate(input: PolicyInput): Policy {
   // A written rule wins where one exists. Unlisted always satisfies
   // "unlisted unless you post less than hourly".
   const unlisted = Boolean(written?.visibility) || input.unwritten;
+  const shared = written?.per_hour !== undefined || written?.per_day !== undefined;
+  const perHour = Math.min(
+    HOUR_CEILING,
+    written?.per_hour ?? (input.unwritten ? UNWRITTEN.perHour : HOUR_CEILING),
+  );
+  const perDay = Math.min(
+    HOUR_CEILING * 24,
+    written?.per_day ?? (input.unwritten ? UNWRITTEN.perDay : HOUR_CEILING * 24),
+  );
   return {
     group: entry?.group ?? 'unreviewed',
     checked: entry?.checked ?? null,
     visibility: unlisted ? UNWRITTEN.visibility : 'public',
-    perHour: Math.min(
-      HOUR_CEILING,
-      written?.per_hour ?? (input.unwritten ? UNWRITTEN.perHour : HOUR_CEILING),
-    ),
-    perDay: Math.min(
-      HOUR_CEILING * 24,
-      written?.per_day ?? (input.unwritten ? UNWRITTEN.perDay : HOUR_CEILING * 24),
-    ),
+    perHour,
+    perDay,
+    replies: shared ? { perHour, perDay } : { ...REPLIES },
+    shared,
     tag: written?.tag ?? '',
     blockers: [...blockers].sort(),
     warnings: [...warnings].sort(),

@@ -227,7 +227,7 @@ describe('the Worker itself', () => {
   it('reports health and hides errors', async () => {
     const get = (path: string, e: Env = env) =>
       w.app.request('https://worker.example' + path, {}, e);
-    expect(await (await get('/health')).json()).toMatchObject({ status: 'ok', schema: 1 });
+    expect(await (await get('/health')).json()).toMatchObject({ status: 'ok', schema: 2 });
     expect((await get('/nope')).status).toBe(404);
     const broken = (message: string) =>
       ({

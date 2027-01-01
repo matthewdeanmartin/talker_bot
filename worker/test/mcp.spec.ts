@@ -147,6 +147,7 @@ describe('what an agent can do', () => {
       'draft_reply',
       'drafts',
       'mention',
+      'not_welcome',
       'pause',
       'persona',
       'policy',
@@ -178,7 +179,7 @@ describe('what an agent can do', () => {
       posting_held_by: [],
     });
     expect((await use('mention', { id: mention })).structuredContent).toMatchObject({
-      may_not_be_for_us: false,
+      in_someone_elses_conversation: false,
     });
     const args = { mention, text: 'It depends on the soil.', request: 'request-0001' };
     const made = (await use('draft_reply', args)).structuredContent;

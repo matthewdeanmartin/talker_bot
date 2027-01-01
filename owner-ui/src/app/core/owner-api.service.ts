@@ -40,6 +40,7 @@ export interface Policy {
   checked: string | null;
   visibility: string;
   perHour: number;
+  replies: { perHour: number; perDay: number };
   perDay: number;
   blockers: string[];
   warnings: string[];
@@ -214,6 +215,9 @@ export class OwnerApi {
   }
   reopen(id: string) {
     return this.send('POST', `/people/mentions/${encodeURIComponent(id)}/reopen`);
+  }
+  dismiss(id: string) {
+    return this.send('POST', `/people/mentions/${encodeURIComponent(id)}/dismiss`);
   }
   optOut(acct: string) {
     return this.send('POST', '/people/opt-outs', { acct });

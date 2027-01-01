@@ -67,6 +67,7 @@ export const state = (over: Partial<State> = {}, settings = {}): State => ({
     checked: '2026-12-25',
     visibility: 'unlisted',
     perHour: 1,
+    replies: { perHour: 12, perDay: 60 },
     perDay: 24,
     blockers: [],
     warnings: [],

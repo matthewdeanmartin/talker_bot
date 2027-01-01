@@ -58,7 +58,10 @@ export interface Mention {
   visibility: string;
   thread: string;
   aside: number;
+  /** JSON list of the other people whose conversation it is. */
+  hosts: string;
   at: number;
+  said_at: number;
   gate: string | null;
   state: string;
 }
@@ -102,6 +105,11 @@ const digestOf = (body: string, visibility: string, replyTo: string | null, vers
 export const fullHandle = (acct: string, instance: string) =>
   (acct.includes('@') ? acct : `${acct}@${instance}`).toLowerCase();
 
+const hostsOf = (m: Mention) => {
+  const hosts = JSON.parse(m.hosts) as string[];
+  return hosts.length ? ` (${hosts.join(', ')})` : '';
+};
+
 async function render(
   policy: CurrentPolicy,
   d: { author: string; text: string },
@@ -127,7 +135,7 @@ async function render(
   if (mention?.aside)
     flags.push({
       rule: 'side-conversation',
-      detail: 'They were answering someone else. Check they meant to talk to the bot.',
+      detail: `This is in someone else's conversation${hostsOf(mention)}. They didn't invite the bot. Check it would be welcome.`,
     });
   return {
     body,
@@ -146,8 +154,8 @@ function checkText(raw: string): string {
 
 async function mayAnswer(db: D1Database, bot: BotRow, m: Mention): Promise<void> {
   const out = await db
-    .prepare('SELECT 1 FROM opt_outs WHERE acct=?')
-    .bind(fullHandle(m.acct, bot.instance))
+    .prepare('SELECT 1 FROM opt_outs WHERE acct=?1 OR acct IN (SELECT value FROM json_each(?2))')
+    .bind(fullHandle(m.acct, bot.instance), m.hosts)
     .first();
   if (out) throw new Refusal('opted_out');
   const used = await db
@@ -402,17 +410,28 @@ export async function closeSource(db: D1Database, d: Draft): Promise<void> {
     await db.prepare("UPDATE stories SET state='declined' WHERE id=?").bind(d.story).run();
 }
 
+/** The writer understood that the bot isn't wanted. It may only ever silence it. */
+export async function notWelcome(db: D1Database, now: number, m: Mention, instance: string) {
+  await optOut(db, now, fullHandle(m.acct, instance), instance, 'sensed');
+  await db
+    .prepare("UPDATE mentions SET state='gated',gate='unwelcome',text='' WHERE id=?")
+    .bind(m.id)
+    .run();
+}
+
 /** Permanent until the owner removes it. Unsent answers to them are withdrawn. */
 export async function optOut(
   db: D1Database,
   now: number,
   handle: string,
   instance: string,
-  source: 'asked' | 'owner',
+  source: 'asked' | 'sensed' | 'owner',
 ): Promise<void> {
   const acct = handle.toLowerCase();
   const local = acct.endsWith('@' + instance) ? acct.slice(0, -instance.length - 1) : acct;
-  const theirs = 'mention IN (SELECT id FROM mentions WHERE lower(acct) IN (?2,?3))';
+  // Also answers to others that would land in this person's conversation.
+  const theirs =
+    'mention IN (SELECT id FROM mentions WHERE lower(acct) IN (?2,?3) OR EXISTS (SELECT 1 FROM json_each(hosts) WHERE value=?2))';
   await db.batch([
     db
       .prepare('INSERT OR IGNORE INTO opt_outs (acct,source,at) VALUES (?,?,?)')
@@ -432,7 +451,7 @@ export async function optOut(
   ]);
   await audit(db, now, {
     owner: OWNER_ID,
-    actor: source === 'asked' ? 'system' : 'owner',
+    actor: source === 'owner' ? 'owner' : 'system',
     action: 'optout.add',
     outcome: 'ok',
     detail: source,

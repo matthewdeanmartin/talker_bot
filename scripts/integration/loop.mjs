@@ -187,7 +187,7 @@ test('someone asks, an agent drafts, the human approves, the bot answers once', 
   await owner(
     'POST',
     '/bot',
-    await authorize('talker', 'read:accounts read:notifications read:statuses write:statuses'),
+    await authorize('talker', 'push read:accounts read:notifications read:statuses write:statuses'),
   );
   await owner('PATCH', '/settings', { live: true, agent: true, builtin: false });
   assert.deepEqual((await owner('GET', '/state')).held_by, []);

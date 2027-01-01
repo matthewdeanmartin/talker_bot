@@ -37,7 +37,7 @@ describe('the public demo', () => {
     await send('Are you a bot?');
     await page.click('Approve');
     expect(bubbles()).toBe(1);
-    expect(page.text()).toContain('when the hourly limit allows');
+    expect(page.text()).toContain('as soon as the pace allows');
     await page.click('Skip an hour');
     expect(bubbles()).toBe(2);
     expect(page.text()).toContain('AI-written, human-approved');

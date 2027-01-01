@@ -8,6 +8,7 @@ import {
   getMention,
   getStory,
   moveDraft,
+  notWelcome,
   reviseDraft,
 } from '../bot/drafts';
 import type { Deps } from '../bot/state';
@@ -48,6 +49,7 @@ const schemas = {
   draft_post: z.strictObject({ story: id, text: words, request }),
   revise: z.strictObject({ id, text: words }),
   withdraw: z.strictObject({ id }),
+  not_welcome: z.strictObject({ mention: id }),
   set_opinion: z.strictObject({
     key,
     stance: z.string().max(300).describe('First person. An empty stance drops the opinion.'),
@@ -69,6 +71,8 @@ const about: Record<ToolName, string> = {
   draft_post: 'Propose a comment on a story. A human reviews it.',
   revise: 'Reword one of your drafts. An approval of the old wording no longer counts.',
   withdraw: 'Take back one of your drafts before it is published.',
+  not_welcome:
+    'Use when a message shows, in any words or language, that the person does not want the bot around. It leaves them alone for good. If unsure between this and answering, use this.',
   set_opinion: 'Record or change an opinion. Every version is kept and the human can revert it.',
   pause: 'Stop all drafting and posting now. Only the human can resume.',
 };
@@ -149,7 +153,7 @@ export async function runTool(env: Env, deps: Deps, client: string, name: ToolNa
         from: m.acct,
         visibility: m.visibility,
         state: m.state,
-        may_not_be_for_us: m.aside === 1,
+        in_someone_elses_conversation: m.aside === 1,
         text: fenced(m.text, 2000),
         bot_said_before: m.bot_said,
       });
@@ -182,6 +186,8 @@ export async function runTool(env: Env, deps: Deps, client: string, name: ToolNa
         visibility: policy.visibility,
         posts_per_hour: policy.perHour,
         posts_per_day: policy.perDay,
+        answers_per_hour: policy.replies.perHour,
+        answers_per_day: policy.replies.perDay,
         blockers: policy.blockers,
         warnings: policy.warnings,
       });
@@ -232,6 +238,13 @@ export async function runTool(env: Env, deps: Deps, client: string, name: ToolNa
       const d = await getDraft(db, parse(schemas.withdraw).id);
       if (d?.author !== actor) throw new Refusal('not_found');
       return packet(show(await moveDraft(db, now, d.id, 'withdrawn', actor)));
+    }
+    case 'not_welcome': {
+      const m = await getMention(db, parse(schemas.not_welcome).mention);
+      if (m?.gate !== null) throw new Refusal('not_found');
+      const { bot } = await context(db, now);
+      await notWelcome(db, now, m, bot.instance);
+      return packet({ left_alone: true });
     }
     case 'set_opinion': {
       const a = parse(schemas.set_opinion);

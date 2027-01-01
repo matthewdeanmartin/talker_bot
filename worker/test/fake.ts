@@ -59,6 +59,12 @@ export class World {
   rules: unknown = [];
   notifications: Record<string, unknown>[] = [];
   contexts = new Map<string, unknown[]>();
+  /** Status IDs that now answer 404: deleted, or the author blocked the bot. */
+  gone = new Set<string>();
+  /** When set, looking a message up answers with this status. */
+  lookup = 0;
+  serverKey = '';
+  bells: string[] = [];
   sent: Sent[] = [];
   deleted: string[] = [];
   revoked: string[] = [];
@@ -111,6 +117,22 @@ export class World {
     if (url.pathname === '/api/v1/notifications') {
       const min = BigInt(url.searchParams.get('min_id') ?? '0');
       return json(this.notifications.filter((n) => BigInt(n['id'] as string) > min).reverse());
+    }
+    if (url.pathname === '/api/v1/push/subscription') {
+      if (this.serverKey === '') return json({ error: 'nope' }, 503);
+      this.bells.push(
+        (JSON.parse(body) as { subscription: { endpoint: string } }).subscription.endpoint,
+      );
+      return json({ id: '1', server_key: this.serverKey });
+    }
+    const one = method === 'GET' ? /^\/api\/v1\/statuses\/(\d+)$/.exec(url.pathname) : null;
+    if (one) {
+      if (this.lookup) return json({ error: 'secret' }, this.lookup);
+      const id = one[1] ?? '';
+      const said = this.notifications
+        .map((n) => n['status'] as Record<string, unknown> | undefined)
+        .find((s) => s?.['id'] === id);
+      return said && !this.gone.has(id) ? json(said) : json({ error: 'not found' }, 404);
     }
     const context = /^\/api\/v1\/statuses\/(\d+)\/context$/.exec(url.pathname);
     if (context) return json({ ancestors: this.contexts.get(context[1] ?? '') ?? [] });
@@ -183,6 +205,14 @@ export class World {
       },
     });
     return id;
+  }
+
+  /** They edit their message. */
+  edits(id: string, change: Record<string, unknown>) {
+    const n = this.notifications.find(
+      (x) => (x['status'] as Record<string, unknown> | undefined)?.['id'] === id,
+    );
+    Object.assign(n?.['status'] as object, change);
   }
 
   session = '';

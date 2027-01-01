@@ -1,6 +1,10 @@
+import { array, object, visible } from '../mcp/format';
+
 /**
- * "Talks when spoken to." These gates run in ordinary code before any model
- * sees a message. The model decides what to say, never whether it may speak.
+ * "Talks only when welcome." These gates run in ordinary code before any model
+ * sees a message, and only code can open them. The model can close them: it
+ * understands "no" in any words and any language, which a pattern never will.
+ * So it may make the bot quieter, and never louder.
  */
 export const REPLIES_PER_THREAD = 3;
 export const STALE_SECONDS = 3 * 86400;
@@ -12,6 +16,8 @@ export type Gate =
   | 'bot_author'
   | 'nobot'
   | 'not_addressed'
+  | 'tagged_along'
+  | 'host_declined'
   | 'private'
   | 'stale'
   | 'thread_cap'
@@ -25,6 +31,10 @@ export interface Spoken {
   text: string;
   visibility: string;
   mentionsBot: boolean;
+  /** The bot is only mentioned because Mastodon copied the tags of the post above. */
+  taggedAlong?: boolean;
+  /** Someone else's conversation, and they don't want bots. */
+  hostObjects?: boolean;
   at: number;
 }
 export interface Situation {
@@ -36,6 +46,34 @@ export interface Situation {
   repliesInThread: number;
 }
 
+const NO_BOTS = /#no(?:bots?|ai|llms?)\b/i;
+/** Everything a profile says: name, bio and fields. */
+export const profileWords = (account: Record<string, unknown>) =>
+  [
+    account['display_name'],
+    account['note'],
+    ...array(account['fields']).flatMap((f) => [object(f)['name'], object(f)['value']]),
+  ]
+    .map((v) => visible(v, 2000, 20_000))
+    .join('\n');
+export const objects = (account: Record<string, unknown>) => NO_BOTS.test(profileWords(account));
+
+/**
+ * Mastodon starts a reply with everyone tagged above it. A name further on was
+ * typed on purpose: "Ann is right. @talker, do you agree?"
+ */
+export function callsOut(text: string, username: string): boolean {
+  const own = text.replace(/^(?:\s*@[\w.@-]+)+/, '').toLowerCase();
+  return own.split(/[^\w.@-]+/).some(
+    (word) =>
+      word
+        .replace(/^[^@]*@/, '')
+        .split('@')[0]
+        ?.replace(/[.-]+$/, '') === username.toLowerCase() && word.includes('@'),
+  );
+}
+
+/** The plain cases, which work without a model and while paused. */
 const POLITE = String.raw`(?:please\s+|pls\s+|ok(?:ay)?\s+)?`;
 const STOP = new RegExp(
   `^${POLITE}(?:stop(?:\\s+(?:it|that|now|bot))?|unsubscribe|opt(?:\\s|-)?(?:me\\s+)?out|go away|shut up|leave me alone|` +
@@ -61,8 +99,10 @@ export function gate(m: Spoken, s: Situation): Gate | null {
   if (isStop(m.text)) return 'stop';
   if (s.optedOut) return 'opted_out';
   if (m.authorIsBot) return 'bot_author';
-  if (/#no(?:bots?|ai|llms?)\b/i.test(m.bio)) return 'nobot';
+  if (NO_BOTS.test(m.bio)) return 'nobot';
   if (!m.mentionsBot) return 'not_addressed';
+  if (m.taggedAlong) return 'tagged_along';
+  if (m.hostObjects) return 'host_declined';
   if (!s.repliesOn) return 'replies_off';
   if (!s.privateReplies && m.visibility !== 'public' && m.visibility !== 'unlisted')
     return 'private';
